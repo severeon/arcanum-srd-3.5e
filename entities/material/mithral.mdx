@@ -1,0 +1,82 @@
+---
+id: srd.material.mithral
+entity_type: material
+properties:
+  name: Mithral
+  slug: mithral
+  applicable_items:
+  - type: light-armor
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 1000
+      stack_rule: Additive
+  - type: medium-armor
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 4000
+      stack_rule: Additive
+  - type: heavy-armor
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 9000
+      stack_rule: Additive
+  - type: shield
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 1000
+      stack_rule: Additive
+  - type: other-items
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 500
+      stack_rule: Additive
+  common_modifiers:
+  - op: Set
+    path: item.hardness
+    value: 15
+  - op: Multiply
+    path: item.weight
+    value: 0.5
+  enrichment:
+    tagline: A silvery treasure so light it dances against the weight of war
+    enriched_at: '2026-04-21T17:38:47Z'
+    enriched_from_hash: sha256:0897239e0a1a4e61998955f8ce98b9aa8839f0c4f25f415fe52a842d7333fdfb
+tags:
+- source:srd-3.5e
+- type:material
+---
+
+**Mithral**: Mithral is a very rare silvery, glistening
+metal that is lighter than iron but just as hard. When worked like
+steel, it becomes a wonderful material from which to create armor and
+is occasionally used for other items as well. Most mithral armors are
+one category lighter than normal for purposes of movement and other
+limitations. Heavy armors are treated as medium, and medium armors are
+treated as light, but light armors are still treated as light. Spell
+failure chances for armors and shields made from mithral are decreased
+by 10%, maximum Dexterity bonus is increased by 2, and armor check
+penalties are lessened by 3 (to a minimum of 0).
+
+An item made from mithral weighs half as much as the same item
+made from other metals. In the case of weapons, this lighter weight
+does not change a weapon’s size category or the ease with which it can
+be wielded (whether it is light, one-handed, or two-handed). Items not
+primarily of metal are not meaningfully affected by being partially
+made of mithral. (A longsword can be a mithral weapon, while a scythe
+cannot be.)
+
+Weapons or armors fashioned from mithral are always masterwork
+items as well; the masterwork cost is included in the prices given
+below.
+
+Mithral has 30 hit points per inch of thickness and hardness
+15.
+
+## Lore
+
+Miners speak of it with hushed awe, describing how the ore shimmers like captured starlight within a vein of granite. To work it is an art, for its lightness belies a stubborn strength that laughs at brute impact. Armor fashioned from this rare silver-grey metal feels impossibly airy, yet offers a defense that seems to shrug off blows meant to crush. Those who bear mithral know the grace of movement, a swiftness granted by metal that seems to defy gravity itself.

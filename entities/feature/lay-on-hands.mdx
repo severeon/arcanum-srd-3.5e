@@ -1,0 +1,22 @@
+---
+id: srd.feature.lay-on-hands
+entity_type: feature
+properties:
+  name: "Lay on Hands"
+  category: activated
+  pool:
+    id: srd.pool.lay-on-hands
+    capacity_formula: "cha_mod * paladin_level"
+    period: day
+    units: hp
+  activation:
+    cost: { pool_ref: srd.pool.lay-on-hands, amount: 1 }
+    action: standard
+    scope: one_target
+    on_activate: []
+tags: [type:feature, category:activated, source:phb]
+---
+
+# Lay on Hands (Su)
+
+Beginning at 2nd level, a paladin with a Charisma score of 12 or higher can heal wounds (her own or those of others) by touch. Each day she can heal a number of hit points equal to her paladin level × her Charisma bonus.

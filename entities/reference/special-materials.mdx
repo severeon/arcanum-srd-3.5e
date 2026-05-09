@@ -1,0 +1,176 @@
+---
+id: srd.reference.special-materials
+entity_type: reference
+properties:
+  name: Special Materials Reference
+  description: Material properties and cost modifiers for weapons and armor
+  data:
+    adamantine:
+      entity: srd.material.adamantine
+      common_modifiers:
+      - op: Set
+        path: item.hardness
+        value: 20
+      - op: Grant
+        path: item.dr_bypass
+        value: adamantine
+      item_types:
+        ammunition:
+        - op: Add
+          path: item.cost
+          value: 60
+          stack_rule: Additive
+        - op: Grant
+          path: item.dr_bypass
+          value: adamantine
+        light-armor:
+        - op: Add
+          path: item.cost
+          value: 5000
+          stack_rule: Additive
+        - op: Grant
+          path: wearer.damage_reduction
+          value: 1/-
+        medium-armor:
+        - op: Add
+          path: item.cost
+          value: 10000
+          stack_rule: Additive
+        - op: Grant
+          path: wearer.damage_reduction
+          value: 2/-
+        heavy-armor:
+        - op: Add
+          path: item.cost
+          value: 15000
+          stack_rule: Additive
+        - op: Grant
+          path: wearer.damage_reduction
+          value: 3/-
+        weapon:
+        - op: Add
+          path: item.cost
+          value: 3000
+          stack_rule: Additive
+        - op: Grant
+          path: item.dr_bypass
+          value: adamantine
+    darkwood:
+      entity: srd.material.darkwood
+      common_modifiers:
+      - op: Set
+        path: item.hardness
+        value: 5
+      - op: Multiply
+        path: item.weight
+        value: 0.5
+      item_types: {}
+    dragonhide:
+      entity: srd.material.dragonhide
+      common_modifiers:
+      - op: Set
+        path: item.hardness
+        value: 10
+      - op: Grant
+        path: item.druid_wearable
+        value: true
+      item_types: {}
+    cold-iron:
+      entity: srd.material.cold-iron
+      common_modifiers:
+      - op: Set
+        path: item.hardness
+        value: 10
+      - op: Grant
+        path: item.dr_bypass
+        value: cold iron
+      item_types: {}
+    mithral:
+      entity: srd.material.mithral
+      common_modifiers:
+      - op: Set
+        path: item.hardness
+        value: 15
+      - op: Multiply
+        path: item.weight
+        value: 0.5
+      item_types:
+        light-armor:
+        - op: Add
+          path: item.cost
+          value: 1000
+          stack_rule: Additive
+        medium-armor:
+        - op: Add
+          path: item.cost
+          value: 4000
+          stack_rule: Additive
+        heavy-armor:
+        - op: Add
+          path: item.cost
+          value: 9000
+          stack_rule: Additive
+        shield:
+        - op: Add
+          path: item.cost
+          value: 1000
+          stack_rule: Additive
+        other-items:
+        - op: Add
+          path: item.cost
+          value: 500
+          stack_rule: Additive
+    alchemical-silver:
+      entity: srd.material.alchemical-silver
+      common_modifiers:
+      - op: Set
+        path: item.hardness
+        value: 8
+      - op: Grant
+        path: item.dr_bypass
+        value: silver
+      - op: Add
+        path: wielder.melee_damage
+        value: -1
+        stack_rule: Additive
+      item_types:
+        ammunition:
+        - op: Add
+          path: item.cost
+          value: 2
+          stack_rule: Additive
+        - op: Grant
+          path: item.dr_bypass
+          value: silver
+        light-weapon:
+        - op: Add
+          path: item.cost
+          value: 20
+          stack_rule: Additive
+        - op: Grant
+          path: item.dr_bypass
+          value: silver
+        one-handed-weapon-or-one-head-of-a-double-weapon:
+        - op: Add
+          path: item.cost
+          value: 90
+          stack_rule: Additive
+        two-handed-weapon-or-both-heads-of-a-double-weapon:
+        - op: Add
+          path: item.cost
+          value: 180
+          stack_rule: Additive
+  enrichment:
+    tagline: A catalogue of strange and wondrous substances found across the planes
+    enriched_at: '2026-04-21T18:49:06Z'
+    enriched_from_hash: sha256:a0573e4e21963db27e0b70c5560f8862a060ef948ee87d293d37e908b559b278
+tags:
+- source:srd-3.5e
+- type:reference
+- category:materials
+---
+
+
+## Lore
+
+Apprentices in alchemy often consult this tome when seeking the precise nature of rare reagents. Herein lie detailed accounts of minerals that catch the light with unnatural hues, oils distilled from forgotten beasts, and strange crystalline growths pulled from abyssal chasms. One might find descriptions of metals that shift color under opposing magics, or resins said to hold the phantom echoes of ancient storms. Treat this guide as a map to wonders, for it chronicles substances whose very essence defies the common understanding of the material plane.

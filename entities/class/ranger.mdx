@@ -1,0 +1,576 @@
+---
+id: srd.class.ranger
+entity_type: class
+properties:
+  source: PHB
+  saves:
+    fort: good
+    ref: good
+    will: poor
+  skillPoints: 6
+  classSkills:
+  - Climb
+  - Concentration
+  - Craft
+  - Handle Animal
+  - Heal
+  - Hide
+  - Jump
+  - Knowledge(Dungeoneering)
+  - Knowledge(Geography)
+  - Knowledge(Nature)
+  - Listen
+  - Move Silently
+  - Profession
+  - Ride
+  - Search
+  - Spot
+  - Survival
+  - Swim
+  - Use Rope
+  specialAbilities:
+  - Favored Enemy
+  - Wild Empathy
+  - Combat Style
+  - Endurance
+  - Animal Companion
+  - Evasion
+  - Camouflage
+  - Hide in Plain Sight
+  - Spellcasting (4th level)
+  bonusFeats:
+  - 2
+  - 6
+  proficiencies:
+  - clsLvl: 1
+    profs:
+    - 'Prof: Simple Weapons'
+    - 'Prof: Martial Weapons'
+    - 'Prof: Light Armor'
+    - 'Prof: Medium Armor'
+    - 'Prof: Shields'
+  variants:
+  - name: Ranger (Wildshape)
+    slug: ranger-wildshape
+  - name: Ranger (Arcane Hunter)
+    slug: ranger-arcane-hunter
+  - name: Ranger (Skirmisher)
+    slug: ranger-skirmisher
+  - name: Ranger (Distracting Attack)
+    slug: ranger-distracting-attack
+  - name: Ranger (Trap Expert)
+    slug: ranger-trap-expert
+  - name: Ranger (Spirit Shaman variant)
+    slug: ranger-spirit-shaman-variant
+  alignment: Any
+  weapon_and_armor_proficiency: 'A ranger is proficient
+
+    with all simple and martial weapons, and with light armor and shields
+
+    (except tower shields)'
+  favored_enemy_ex: 'At 1st level, a ranger may select a
+
+    type of creature from among those given on Table: Ranger Favored
+
+    Enemies. The ranger gains a +2 bonus onBluff,Listen,Sense Motive,Spot,
+
+    andSurvivalchecks when using these skills against creatures of
+
+    this type. Likewise, he gets a +2 bonus on weapon damage rolls against
+
+    such creatures'
+  track: A ranger gainsTrackas a bonus feat
+  wild_empathy_ex: 'A ranger can improve the attitude of
+
+    an animal. This ability functions just like aDiplomacycheck to
+
+    improve the attitude of a person. The ranger rolls 1d20 and adds his
+
+    ranger level and his Charisma bonus to determine the wild empathy check
+
+    result. The typical domestic animal has a starting attitude of
+
+    indifferent, while wild animals are usually unfriendly'
+  combat_style_ex: 'At 2nd level, a ranger must select
+
+    one of two combat styles to pursue: archery or two-weapon combat. This
+
+    choice affects the character’s class features but does not restrict his
+
+    selection of feats or special abilities in any way'
+  endurance: 'A ranger gainsEnduranceas a bonus feat at
+
+    3rd level'
+  animal_companion_ex: 'At 4th level, a ranger gains an
+
+    animal companion selected from the following list: badger, camel, dire
+
+    rat, dog, riding dog, eagle, hawk, horse (light or heavy), owl, pony,
+
+    snake (Small or Medium viper), or wolf. If the campaign takes place
+
+    wholly or partly in an aquatic environment, the following creatures may
+
+    be added to the ranger’s list of options: crocodile, porpoise, Medium
+
+    shark, and squid. This animal is a loyal companion that accompanies the
+
+    ranger on his adventures as appropriate for its kind'
+  spells: 'Beginning at 4th level, a ranger gains the
+
+    ability to cast a small number of divine spells, which are drawn from
+
+    theranger spell list. A ranger must choose and prepare his spells in
+
+    advance (see below)'
+  improved_combat_style_ex: 'At 6th level, a ranger’s
+
+    aptitude in his chosen combat style (archery or two-weapon combat)
+
+    improves. If he selected archery at 2nd level, he is treated as having
+
+    theManyshotfeat, even if he does not have the normal prerequisites
+
+    for that feat'
+  woodland_stride_ex: 'Starting at 7th level, a ranger
+
+    may move through any sort of undergrowth (such as natural thorns,
+
+    briars, overgrown areas, and similar terrain) at his normal speed and
+
+    without taking damage or suffering any other impairment. However,
+
+    thorns, briars, and overgrown areas that are enchanted or magically
+
+    manipulated to impede motion still affect him'
+  swift_tracker_ex: 'Beginning at 8th level, a ranger
+
+    can move at his normal speed while following tracks without taking the
+
+    normal –5 penalty. He takes only a –10 penalty (instead of the normal
+
+    –20) when moving at up to twice normal speed while tracking'
+  evasion_ex: 'At 9th level, a ranger can avoid even
+
+    magical and unusual attacks with great agility. If he makes a
+
+    successful Reflex saving throw against an attack that normally deals
+
+    half damage on a successful save, he instead takes no damage. Evasion
+
+    can be used only if the ranger is wearing light armor or no armor. Ahelplessranger does not gain
+
+    the benefit of evasion'
+  combat_style_mastery_ex: 'At 11th level, a ranger’s
+
+    aptitude in his chosen combat style (archery or two-weapon combat)
+
+    improves again. If he selected archery at 2nd level, he is treated as
+
+    having theImproved Precise Shotfeat, even
+
+    if he does not have the
+
+    normal prerequisites for that feat'
+  camouflage_ex: 'A ranger of 13th level or higher can
+
+    use the Hide skill in any sort of natural terrain, even if the terrain
+
+    doesn’t grant cover or concealment'
+  hide_in_plain_sight_ex: 'While in any sort of natural
+
+    terrain, a ranger of 17th level or higher can use the Hide skill even
+
+    while being observed'
+  class_skills:
+  - Climb
+  - Concentration
+  - Craft
+  - Handle Animal
+  - Heal
+  - Hide
+  - Jump
+  - Knowledge
+  - Listen
+  - Move Silently
+  - Profession
+  - Ride
+  - Search
+  - Spot
+  - Survival
+  - Swim
+  - Use Rope
+  level_progression:
+  - level: 1st
+    baseattack_bonus: 2nd
+    fortsave: 3rd
+    refsave: 4th
+  - level: 1st
+    baseattack_bonus: '+1'
+    fortsave: '+2'
+    refsave: '+2'
+    willsave: '+0'
+    special: 1st favored enemy, Track, wild empathy
+    spells_per_day: —
+  - level: 2nd
+    baseattack_bonus: '+2'
+    fortsave: '+3'
+    refsave: '+3'
+    willsave: '+0'
+    special: Combat style
+    spells_per_day: —
+  - level: 3rd
+    baseattack_bonus: '+3'
+    fortsave: '+3'
+    refsave: '+3'
+    willsave: '+1'
+    special: Endurance
+    spells_per_day: —
+  - level: 4th
+    baseattack_bonus: '+4'
+    fortsave: '+4'
+    refsave: '+4'
+    willsave: '+1'
+    special: Animal companion
+    spells_per_day: —
+  - level: 5th
+    baseattack_bonus: '+5'
+    fortsave: '+4'
+    refsave: '+4'
+    willsave: '+1'
+    special: 2nd favored enemy
+    spells_per_day: —
+  - level: 6th
+    baseattack_bonus: +6/+1
+    fortsave: '+5'
+    refsave: '+5'
+    willsave: '+2'
+    special: Improved combat style
+    spells_per_day: —
+  - level: 7th
+    baseattack_bonus: +7/+2
+    fortsave: '+5'
+    refsave: '+5'
+    willsave: '+2'
+    special: Woodland stride
+    spells_per_day: —
+  - level: 8th
+    baseattack_bonus: +8/+3
+    fortsave: '+6'
+    refsave: '+6'
+    willsave: '+2'
+    special: Swift tracker
+    spells_per_day: —
+  - level: 9th
+    baseattack_bonus: +9/+4
+    fortsave: '+6'
+    refsave: '+6'
+    willsave: '+3'
+    special: Evasion
+    spells_per_day: —
+  - level: 10th
+    baseattack_bonus: +10/+5
+    fortsave: '+7'
+    refsave: '+7'
+    willsave: '+3'
+    special: 3rd favored enemy
+    spells_per_day: —
+  - level: 11th
+    baseattack_bonus: +11/+6/+1
+    fortsave: '+7'
+    refsave: '+7'
+    willsave: '+3'
+    special: Combat style mastery
+    spells_per_day: —
+  - level: 12th
+    baseattack_bonus: +12/+7/+2
+    fortsave: '+8'
+    refsave: '+8'
+    willsave: '+4'
+    special: ''
+    spells_per_day: —
+  - level: 13th
+    baseattack_bonus: +13/+8/+3
+    fortsave: '+8'
+    refsave: '+8'
+    willsave: '+4'
+    special: Camouflage
+    spells_per_day: —
+  - level: 14th
+    baseattack_bonus: +14/+9/+4
+    fortsave: '+9'
+    refsave: '+9'
+    willsave: '+4'
+    special: ''
+    spells_per_day: '0'
+  - level: 15th
+    baseattack_bonus: +15/+10/+5
+    fortsave: '+9'
+    refsave: '+9'
+    willsave: '+5'
+    special: 4th favored enemy
+    spells_per_day: '1'
+  - level: 16th
+    baseattack_bonus: +16/+11/+6/+1
+    fortsave: '+10'
+    refsave: '+10'
+    willsave: '+5'
+    special: ''
+    spells_per_day: '1'
+  - level: 17th
+    baseattack_bonus: +17/+12/+7/+2
+    fortsave: '+10'
+    refsave: '+10'
+    willsave: '+5'
+    special: Hide in plain sight
+    spells_per_day: '1'
+  - level: 18th
+    baseattack_bonus: +18/+13/+8/+3
+    fortsave: '+11'
+    refsave: '+11'
+    willsave: '+6'
+    special: ''
+    spells_per_day: '1'
+  - level: 19th
+    baseattack_bonus: +19/+14/+9/+4
+    fortsave: '+11'
+    refsave: '+11'
+    willsave: '+6'
+    special: ''
+    spells_per_day: '2'
+  - level: 20th
+    baseattack_bonus: +20/+15/+10/+5
+    fortsave: '+12'
+    refsave: '+12'
+    willsave: '+6'
+    special: 5th favored enemy
+    spells_per_day: '3'
+  hd: 8
+  skill_points: 6
+  skill_points_per_level: 6
+  alignment_restriction: Any
+  bab: full
+  name: RANGER
+  enrichment:
+    tagline: A warden of the wilds whose keen senses track beast and blight alike
+    enriched_at: '2026-04-21T17:43:14Z'
+    enriched_from_hash: sha256:79f02084a5e2529dac7ef464fd599cafede8f969f93916443ba59b2756578bee
+tags:
+- source:srd-3.5e
+- type:class
+- role:martial
+- source:phb
+- role:skill
+- role:caster
+- role:stealth
+---
+
+**Alignment**:
+Any.
+
+**Hit Die**: d8.
+
+###### Class Skills
+
+The ranger’s class skills (and the key ability
+for each skill) are [Climb](skillsAll.html#climb) (Str), [Concentration](skillsAll.html#concentration)
+(Con), [Craft](skillsAll.html#craft)
+(Int), [Handle Animal](skillsAll.html#handle-animal) (Cha), [Heal](skillsAll.html#heal)
+(Wis), [Hide](skillsAll.html#hide)
+(Dex), [Jump](skillsAll.html#jump)
+(Str), [Knowledge](skillsAll.html#knowledge)
+(dungeoneering/geography/nature) (Int), [Listen](skillsAll.html#listen)
+(Wis), [Move Silently](skillsAll.html#move-silently) (Dex), [Profession](skillsAll.html#profession)
+(Wis), [Ride](skillsAll.html#ride)
+(Dex), [Search](skillsAll.html#search) (Int), [Spot](skillsAll.html#spot)
+(Wis), [Survival](skillsAll.html#survival) (Wis), [Swim](skillsAll.html#swim)
+(Str), and [Use Rope](skillsAll.html#use-rope) (Dex).
+
+**Skill Points at 1st Level**: (6 + Int modifier) x 4.
+
+**Skill Points at Each Additional Level**: 6 + Int modifier.
+
+**Table: The Ranger**
+
+###### Class Features
+
+All of the following are class features of the
+ranger.
+
+**Weapon and Armor Proficiency**: A ranger is proficient
+with all simple and martial weapons, and with light armor and shields
+(except tower shields).
+
+**Favored Enemy (Ex)**: At 1st level, a ranger may select a
+type of creature from among those given on Table: Ranger Favored
+Enemies. The ranger gains a +2 bonus on [Bluff](skillsAll.html#bluff), [Listen](skillsAll.html#listen),
+[Sense Motive](skillsAll.html#sense-motive), [Spot](skillsAll.html#spot),
+and [Survival](skillsAll.html#survival)
+checks when using these skills against creatures of
+this type. Likewise, he gets a +2 bonus on weapon damage rolls against
+such creatures.
+
+At 5th level and every five levels thereafter (10th, 15th, and
+20th level), the ranger may select an additional favored enemy from
+those given on the table. In addition, at each such interval, the bonus
+against any one favored enemy (including the one just selected, if so
+desired) increases by 2.
+
+If the ranger chooses humanoids or outsiders as a favored
+enemy, he must also choose an associated subtype, as indicated on the
+table. If a specific creature falls into more than one category of
+favored enemy, the ranger’s bonuses do not stack; he simply uses
+whichever bonus is higher.
+
+**Table: Ranger Favored Enemies**
+
+**Track**: A ranger gains [Track](featsAll.html#track) as a bonus feat.
+
+**Wild Empathy (Ex)**: A ranger can improve the attitude of
+an animal. This ability functions just like a [Diplomacy](skillsAll.html#diplomacy)
+check to
+improve the attitude of a person. The ranger rolls 1d20 and adds his
+ranger level and his Charisma bonus to determine the wild empathy check
+result. The typical domestic animal has a starting attitude of
+indifferent, while wild animals are usually unfriendly.
+
+To use wild empathy, the ranger and the animal must be able to
+study each other, which means that they must be within 30 feet of one
+another under normal visibility conditions. Generally, influencing an
+animal in this way takes 1 minute, but, as with influencing people, it
+might take more or less time.
+
+The ranger can also use this ability to influence a magical
+beast with an Intelligence score of 1 or 2, but he takes a –4 penalty
+on the check.
+
+**Combat Style (Ex)**: At 2nd level, a ranger must select
+one of two combat styles to pursue: archery or two-weapon combat. This
+choice affects the character’s class features but does not restrict his
+selection of feats or special abilities in any way.
+
+If the ranger selects archery, he is treated as having the [Rapid
+Shot](featsAll.html#rapid-shot) feat, even if he does
+not have the normal prerequisites for
+that feat.
+
+If the ranger selects two-weapon combat, he is treated as
+having the [Two-Weapon Fighting](featsAll.html#two-weapon-fighting) feat, even
+if he does not have the
+normal prerequisites for that feat.
+
+The benefits of the ranger’s chosen style apply only when he
+wears light or no armor. He loses all benefits of his combat style when
+wearing medium or heavy armor.
+
+**Endurance**: A ranger gains [Endurance](featsAll.html#endurance)
+as a bonus feat at
+3rd level.
+
+**Animal Companion (Ex)**: At 4th level, a ranger gains an
+animal companion selected from the following list: badger, camel, dire
+rat, dog, riding dog, eagle, hawk, horse (light or heavy), owl, pony,
+snake (Small or Medium viper), or wolf. If the campaign takes place
+wholly or partly in an aquatic environment, the following creatures may
+be added to the ranger’s list of options: crocodile, porpoise, Medium
+shark, and squid. This animal is a loyal companion that accompanies the
+ranger on his adventures as appropriate for its kind.
+
+This ability functions like the druid ability of the same
+name, except that the ranger’s effective druid level is one-half his
+ranger level. A ranger may select from the alternative lists of animal
+companions just as a druid can, though again his effective druid level
+is half his ranger level. Like a druid, a ranger cannot select an
+alternative animal if the choice would reduce his effective druid level
+below 1st.
+
+**Spells**: Beginning at 4th level, a ranger gains the
+ability to cast a small number of divine spells, which are drawn from
+the [ranger spell list](rangerSpells.html). A ranger must choose and prepare his spells in
+advance (see below).
+
+To prepare or cast a spell, a ranger must have a Wisdom score
+equal to at least 10 + the spell level. The Difficulty Class for a
+saving throw against a ranger’s spell is 10 + the spell level + the
+ranger’s Wisdom modifier.
+
+Like other spellcasters, a ranger can cast only a certain
+number of spells of each spell level per day. His base daily spell
+allotment is given on Table: The Ranger. In addition, he receives bonus
+spells per day if he has a high Wisdom score. When Table: The Ranger
+indicates that the ranger gets 0 spells per day of a given spell level,
+he gains only the bonus spells he would be entitled to based on his
+Wisdom score for that spell level. The ranger does not have access to
+any domain spells or granted powers, as a cleric does.
+
+A ranger prepares and casts spells the way a cleric does,
+though he cannot lose a prepared spell to cast a cure spell in its
+place. A ranger may prepare and cast any spell on the ranger spell
+list, provided that he can cast spells of that level, but he must
+choose which spells to prepare during his daily meditation.
+
+Through 3rd level, a ranger has no caster level. At 4th level
+and higher, his caster level is one-half his ranger level.
+
+**Improved Combat Style (Ex)**: At 6th level, a ranger’s
+aptitude in his chosen combat style (archery or two-weapon combat)
+improves. If he selected archery at 2nd level, he is treated as having
+the [Manyshot](featsAll.html#manyshot)
+feat, even if he does not have the normal prerequisites
+for that feat.
+
+If the ranger selected two-weapon combat at 2nd level, he is
+treated as having the [Improved Two-Weapon Fighting](featsAll.html#improved-two-weapon-fighting)
+feat, even if he
+does not have the normal prerequisites for that feat.
+
+As before, the benefits of the ranger’s chosen style apply
+only when he wears light or no armor. He loses all benefits of his
+combat style when wearing medium or heavy armor.
+
+**Woodland Stride (Ex)**: Starting at 7th level, a ranger
+may move through any sort of undergrowth (such as natural thorns,
+briars, overgrown areas, and similar terrain) at his normal speed and
+without taking damage or suffering any other impairment. However,
+thorns, briars, and overgrown areas that are enchanted or magically
+manipulated to impede motion still affect him.
+
+**Swift Tracker (Ex)**: Beginning at 8th level, a ranger
+can move at his normal speed while following tracks without taking the
+normal –5 penalty. He takes only a –10 penalty (instead of the normal
+–20) when moving at up to twice normal speed while tracking.
+
+**Evasion (Ex)**: At 9th level, a ranger can avoid even
+magical and unusual attacks with great agility. If he makes a
+successful Reflex saving throw against an attack that normally deals
+half damage on a successful save, he instead takes no damage. Evasion
+can be used only if the ranger is wearing light armor or no armor. A [helpless](abilitiesAndConditions.html#helpless) ranger does not gain
+the benefit of evasion.
+
+**Combat Style Mastery (Ex)**: At 11th level, a ranger’s
+aptitude in his chosen combat style (archery or two-weapon combat)
+improves again. If he selected archery at 2nd level, he is treated as
+having the [Improved Precise Shot](featsAll.html#improved-precise-shot) feat, even
+if he does not have the
+normal prerequisites for that feat.
+
+If the ranger selected two-weapon combat at 2nd level, he is
+treated as having the [Greater Two-Weapon Fighting](featsAll.html#greater-two-weapon-fighting)
+feat, even if he does
+not have the normal prerequisites for that feat.
+
+As before, the benefits of the ranger’s chosen style apply
+only when he wears light or no armor. He loses all benefits of his
+combat style when wearing medium or heavy armor.
+
+**Camouflage (Ex)**: A ranger of 13th level or higher can
+use the Hide skill in any sort of natural terrain, even if the terrain
+doesn’t grant cover or concealment.
+
+**Hide in Plain Sight (Ex)**: While in any sort of natural
+terrain, a ranger of 17th level or higher can use the Hide skill even
+while being observed.
+
+## Lore
+
+From the shadowed trails of forgotten kingdoms, these wanderers emerge, eyes honed by endless patrol through tangled woods and barren wastes. They possess a deep accord with the untamed heart of the world; they know the scent of lurking danger before it strikes and can read the faintest signs left by beasts both great and small. Whether tracking elusive mounts or stalking creatures of blight, their knowledge of the wild grants them a terrible focus against foes they have sworn to protect the borders from.

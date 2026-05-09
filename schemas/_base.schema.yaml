@@ -1,0 +1,202 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+title: Base Definitions
+description: Shared definitions used across all entity schemas
+
+types:
+  entity_header:
+    type: object
+    required: [id, entity_type]
+    properties:
+      id:
+        type: string
+        description: Unique identifier for the entity
+      entity_type:
+        type: string
+        description: Type discriminator for the entity
+      extends:
+        type: array
+        items:
+          type: string
+        description: IDs of entities this entity extends from
+      tags:
+        type: array
+        items:
+          type: string
+        description: Arbitrary string tags for categorization
+
+  save_progression:
+    type: string
+    enum: [good, poor]
+    description: Whether a saving throw progression is good (high) or poor (low)
+
+  bab_type:
+    type: string
+    enum: [full, medium, poor]
+    description: Base attack bonus progression type
+
+  ability_ref:
+    type: string
+    enum: [str, dex, con, int, wis, cha]
+    description: Reference to an ability score
+
+  subscription:
+    type: object
+    required: [trigger, predicate, effects]
+    properties:
+      trigger:
+        type: string
+        description: Event or condition that triggers this subscription
+      predicate:
+        type: object
+        description: Condition that must be true for effects to apply
+      effects:
+        type: array
+        items:
+          type: object
+        description: Effects to apply when triggered
+      plugin:
+        type: string
+        description: Optional plugin name that provides this subscription
+      config:
+        type: object
+        description: Optional configuration for the subscription
+
+  computed_view:
+    type: object
+    required: [path, formula]
+    properties:
+      path:
+        type: string
+        description: Dot-notation path to the value this computes
+      inputs:
+        type: array
+        items:
+          type: string
+        description: Input values required for the computation
+      formula:
+        type: string
+        description: Computation formula
+      stack_rule:
+        oneOf:
+          - type: string
+          - type: "null"
+        description: Stacking category for this computed value
+      source:
+        type: string
+        description: Optional source plugin providing this computed view
+
+  operation:
+    type: object
+    required: [op, path]
+    description: >
+      An operation record — the atomic unit of state mutation. Used in
+      passive_modifiers, on_select, on_activate, and
+      progression[].operations. Canonical shape lives in
+      _operation.schema.yaml; this copy is for runtime inlining.
+    properties:
+      op:
+        type: string
+        enum: [Set, Add, Sub, Multiply, Grant, Revoke, Push, Pop, Clear]
+        description: Operation code
+      target:
+        type: string
+        default: char
+        description: Target of the operation (char, $target, $selected)
+      path:
+        type: string
+        description: Dot-notation path into the target's state tree
+      value:
+        description: >
+          Value to apply: number, string, bool, {formula:...} object,
+          or sentinel "$selected". Clear/Pop may omit.
+        oneOf:
+          - type: number
+          - type: string
+          - type: boolean
+          - type: object
+      stack_rule:
+        description: Stacking category; null or a named string
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string
+        description: ID of the entity contributing this operation
+      condition:
+        type: object
+        description: Optional predicate gating this operation
+
+  constraint:
+    type: object
+    required: [target, value]
+    description: >
+      A constraint record — a predicate on a field value. Used in
+      feat/class constraints, choice.candidate_filter, and
+      activation.target_constraint. Canonical shape lives in
+      _constraint.schema.yaml; this copy is for runtime inlining.
+    properties:
+      target:
+        type: string
+        description: >
+          Path being tested, e.g. "$target.alignment",
+          "$candidate.alignment", or "character.abilities.str.score"
+      value:
+        type: object
+        description: >
+          Predicate object with one of: equals, min, max, range,
+          aligned_with, includes, not_includes
+        minProperties: 1
+
+  choice:
+    type: object
+    required: [from, on_select, timing, wizard_component]
+    description: >
+      A choice block — a pick-from-pool mechanic on a feature. Canonical
+      shape lives in _choice.schema.yaml; this copy is for runtime
+      inlining.
+    properties:
+      pick:
+        type: integer
+        default: 1
+        minimum: 1
+        description: Number of entities to pick
+      from:
+        type: object
+        required: [entity_type]
+        properties:
+          entity_type:
+            type: string
+          tag_filter:
+            type: object
+            properties:
+              include:
+                type: array
+                items:
+                  type: string
+              exclude:
+                type: array
+                items:
+                  type: string
+          candidate_filter:
+            oneOf:
+              - type: array
+                items:
+                  type: object
+              - type: string
+                enum: [prereqs_satisfied]
+      on_select:
+        type: array
+        items:
+          type: object
+        description: Operations applied when the player makes a selection
+      timing:
+        type: string
+        description: When the choice is presented (at_class_select, at_grant, etc.)
+      wizard_component:
+        type: string
+        description: Frontend wizard component identifier
+      repeatable:
+        type: boolean
+        default: false
+        description: Whether the choice repeats each time its trigger fires

@@ -1,0 +1,167 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+# NOTE: This schema uses a `types:` key (not standard JSON Schema `$defs`) to match the
+# pack convention established by mechanic.schema.yaml and rule.schema.yaml. The Rust
+# `jsonschema 0.29` crate resolves `$ref: "#/types/X"` via JSON Pointer, so this works
+# at runtime. Do NOT rename `types:` to `$defs:` — it would break downstream consumers
+# that depend on the convention.
+
+title: Deity Entity Schema
+description: >
+  Schema for deity entities (entity_type: deity). Deities represent gods and
+  divine patrons with alignment, pantheon, portfolio, domains, and favored weapon.
+  Clerics and paladins reference deities during character creation.
+
+type: object
+required: [id, entity_type, properties]
+properties:
+  id:
+    type: string
+    description: Unique identifier for the deity (e.g. srd.deity.heironeous)
+  entity_type:
+    type: string
+    const: "deity"
+  tags:
+    type: array
+    items:
+      type: string
+    description: Arbitrary tags (e.g. type:deity, source:phb, alignment:lawful_good)
+  extends:
+    type: array
+    items:
+      type: string
+    description: IDs of entities this deity extends
+  properties:
+    type: object
+    required: [name, alignment]
+    properties:
+      name:
+        type: string
+        description: Display name of the deity
+      title:
+        type: string
+        description: Honorific or epithet (e.g. "The Invincible")
+      alignment:
+        type: string
+        description: >
+          Deity alignment. Common values: lawful_good, neutral_good,
+          chaotic_good, lawful_neutral, true_neutral, chaotic_neutral,
+          lawful_evil, neutral_evil, chaotic_evil. Permissive string.
+      pantheon:
+        type: string
+        description: Pantheon grouping (e.g. phb-core, greyhawk, forgotten-realms)
+      portfolio:
+        type: array
+        description: Concepts and domains under the deity's purview
+        items:
+          type: string
+      domains:
+        type: array
+        description: Cleric domain IDs available to worshippers
+        items:
+          type: string
+      favored_weapon:
+        type: string
+        description: Name of the deity's favored weapon
+      symbol:
+        type: string
+        description: Description of the deity's holy symbol
+    additionalProperties: true
+
+types:
+  operation:
+    type: object
+    required: [op, path]
+    properties:
+      op:
+        type: string
+        enum: [Set, Add, Sub, Multiply, Grant, Revoke, Push, Pop, Clear]
+      target:
+        type: string
+        default: char
+      path:
+        type: string
+      value:
+        oneOf:
+          - type: number
+          - type: string
+          - type: boolean
+          - type: object
+      stack_rule:
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string
+      condition:
+        type: object
+
+  constraint:
+    type: object
+    required: [target, value]
+    properties:
+      target:
+        type: string
+      value:
+        type: object
+        minProperties: 1
+
+  choice:
+    type: object
+    required: [from, on_select, timing]
+    properties:
+      pick:
+        oneOf:
+          - type: integer
+            minimum: 1
+          - type: object
+            required: [formula]
+            properties:
+              formula:
+                type: string
+        default: 1
+      from:
+        type: object
+        required: [entity_type]
+        properties:
+          entity_type:
+            type: string
+          tag_filter:
+            type: object
+          candidate_filter:
+            oneOf:
+              - type: array
+                items:
+                  type: object
+              - type: string
+                enum: [prereqs_satisfied]
+      on_select:
+        type: array
+        items:
+          $ref: "#/types/operation"
+      timing:
+        type: string
+      wizard_component:
+        type: string
+      repeatable:
+        type: boolean
+        default: false
+
+  computed_view:
+    type: object
+    required: [path, formula]
+    properties:
+      path:
+        type: string
+      formula:
+        type: string
+      inputs:
+        type: array
+        items:
+          type: string
+      stack_rule:
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string

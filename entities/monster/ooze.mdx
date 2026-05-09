@@ -1,0 +1,216 @@
+---
+id: srd.monster.ooze
+entity_type: monster
+properties:
+  size_type: HugeOoze
+  hit_dice: 6d10+36 (69 hp)
+  initiative: '-5'
+  speed: 10 ft. (2 squares), climb 10 ft.
+  armor_class: "4 (-1 size, -5 Dex),\n            touch 4, flat-footed 4"
+  base_attack_grapple: +4/+10
+  attack: "Slam +5 melee (2d4+3 plus 1d4\n            acid)"
+  full_attack: "Slam +5\n            melee (2d4+3 plus 1d4 acid)"
+  space_reach: 10 ft./5 ft.
+  special_attacks: Acid,constrict2d4+3 plus 1d4 acid,improved grab
+  special_qualities: Blindsight60 ft., split,ooze traits
+  saves: Fort +8, Ref -3, Will -3
+  abilities: "Str 15, Dex 1, Con 22,\n            Int —, Wis 1, Cha 1"
+  skills: Climb+10
+  feats: —
+  environment: Temperate marshes
+  organization: Solitary
+  challenge_rating: '5'
+  treasure: None
+  alignment: Always neutral
+  advancement: "7–9 HD (Large); 10–18 HD\n            (Huge)"
+  level_adjustment: —
+  name: Ooze
+  enrichment:
+    tagline: Sluggish protoplasm that devours all things into its corrosive depths
+    enriched_at: '2026-04-21T18:26:44Z'
+    enriched_from_hash: sha256:7fb801ff41cccb6c285b8af0ef39dddeafb063bd59efab6a6495c0e9bbddacd8
+tags:
+- source:srd-3.5e
+- type:monster
+---
+
+### OOZE
+
+Oozes are amorphous creatures that live only to eat. They inhabit
+underground areas throughout the world, scouring caverns, ruins,
+and dungeons in search of organic matter—living or dead.
+
+##### COMBAT
+
+Oozes attack any creatures they encounter. They lash out with
+pseudopods or simply engulf opponents with their bodies, which
+secrete acids that help them catch or digest their prey.
+
+**Blindsight (Ex)**: An ooze's entire body is a primitive
+sensory organ that can ascertain prey by scent and vibration
+within 60 feet.
+
+##### BLACK PUDDING
+
+The typical black pudding measures 15 feet across and 2 feet
+thick. It weighs about 18,000 pounds.
+
+###### Combat
+
+A black pudding attacks by grabbing and squeezing their prey.
+
+**Acid (Ex)**: The creature secretes a digestive acid that
+dissolves organic material and metal quickly, but does not affect
+stone. Any melee hit or constrict attack deals acid damage, and
+the opponent's armor and clothing dissolve and become useless
+immediately unless they succeed on DC 21 Reflex saves. A metal or
+wooden weapon that strikes a black pudding also dissolves
+immediately unless it succeeds on a DC 21 Reflex save. The save
+DCs are Constitution-based.
+
+The pudding's acidic touch deals 21 points of damage per round to
+wooden or metal objects, but the ooze must remain in contact with
+the object for 1 full round to deal this damage.
+
+**Constrict (Ex)**: A black pudding deals automatic slam and
+acid damage with a successful [grapple](specialAttacks.html#grapple) check. The
+opponent's clothing and armor take a -4 penalty on Reflex saves
+against the acid.
+
+**Improved Grab (Ex)**: To use this ability, a black pudding
+must hit with its slam attack. It can then attempt to start a
+[grapple](specialAttacks.html#grapple) as a free action without
+provoking an attack of opportunity. If it wins the grapple check,
+it establishes a hold and can constrict.
+
+**Split (Ex)**: Slashing and piercing weapons deal no damage to
+a black pudding. Instead the creature splits into two identical
+puddings, each with half of the original's current hit points
+(round down). A pudding with 10 hit points or less cannot be
+further split and dies if reduced to 0 hit points.
+
+**Skills**: A black pudding has a +8 racial bonus on [Climb](skillsAll.html#climb)
+checks and can always choose to take 10 on a Climb check, even if
+rushed or threatened.
+
+##### GELATINOUS CUBE
+
+The nearly transparent gelatinous cube travels slowly along
+dungeon corridors and cave floors, absorbing carrion, creatures,
+and trash. Inorganic material remains trapped and visible inside
+the cube's body.
+
+A typical gelatinous cube is 15 feet on a side and weighs about
+50,000 pounds, though much larger specimens are not unknown.
+
+###### Combat
+
+A gelatinous cube attacks by slamming its body into its prey. It
+is capable of lashing out with a pseudopod, but usually engulfs
+foes.
+
+**Acid (Ex)**: A gelatinous cube's acid does not harm metal or
+stone.
+
+**Engulf (Ex)**: Although it moves slowly, a gelatinous cube
+can simply mow down Large or smaller creatures as a standard
+action. It cannot make a slam attack during a round in which it
+engulfs. The gelatinous cube merely has to move over the
+opponents, affecting as many as it can cover. Opponents can make
+opportunity attacks against the cube, but if they do so they are
+not entitled to a saving throw. Those who do not attempt attacks
+of opportunity must succeed on a DC 13 Reflex save or be engulfed;
+on a success, they are pushed back or aside (opponent's choice) as
+the cube moves forward. Engulfed creatures are subject to the
+cube's paralysis and acid, and are considered to be grappled and
+trapped within its body. The save DC is Strength-based and
+includes a +1 racial bonus.
+
+**Paralysis (Ex)**: A gelatinous cube secretes an anesthetizing
+slime. A target hit by a cube's melee or engulf attack must
+succeed on a DC 20 Fortitude save or be [paralyzed](abilitiesAndConditions.html#paralyzed) for 3d6
+rounds. The cube can automatically engulf a paralyzed opponent.
+The save DC is Constitution-based.
+
+**Transparent (Ex)**: Gelatinous cubes are hard to see, even
+under ideal conditions, and it takes a DC 15 [Spot](skillsAll.html#spot)
+check to notice one. Creatures who fail to notice a cube and walk
+into it are automatically engulfed.
+
+##### GRAY OOZE
+
+A gray ooze can grow to a diameter of up to 10 feet and a
+thickness of about 6 inches. A typical specimen weighs about 700
+pounds.
+
+###### Combat
+
+A gray ooze strikes like a snake, slamming opponents with its
+body.
+
+**Acid (Ex)**: A gray ooze secretes a digestive acid that
+quickly dissolves organic material and metal, but not stone. Any
+melee hit or constrict attack deals acid damage. Armor or clothing
+dissolves and becomes useless immediately unless it succeeds on a
+DC 16 Reflex save. A metal or wooden weapon that strikes a gray
+ooze also dissolves immediately unless it succeeds on a DC 16
+Reflex save. The save DCs are Constitution-based.
+
+The ooze's acidic touch deals 16 points of damage per round to
+wooden or metal objects, but the ooze must remain in contact with
+the object for 1 full round to deal this damage.
+
+**Constrict (Ex)**: A gray ooze deals automatic slam and acid
+damage with a successful [grapple](specialAttacks.html#grapple) check. The
+opponent's clothing and armor take a -4 penalty on Reflex saves
+against the acid.
+
+**Improved Grab (Ex)**: To use this ability, a gray ooze must
+hit with its slam attack. It can then attempt to start a [grapple](specialAttacks.html#grapple) as a free action without
+provoking an attack of opportunity. If it wins the grapple check,
+it establishes a hold and can constrict.
+
+**Transparent (Ex)**: A gray ooze is hard to identify, even
+under ideal conditions, and it takes a DC 15 [Spot](skillsAll.html#spot)
+check to notice one. Creatures who fail to notice a gray ooze and
+walk into it are automatically hit with a melee attack for slam
+and acid damage.
+
+##### OCHRE JELLY
+
+An ochre jelly can grow to a diameter of about 15 feet and a
+thickness of about 6 inches, but can compress its body to fit into
+cracks as small as 1 inch wide. A typical specimen weighs about
+5,600 pounds.
+
+###### Combat
+
+An ochre jelly attempts to envelop and squeeze its prey.
+
+**Acid (Ex)**: An ochre jelly secretes a digestive acid that
+dissolves only flesh. Any melee hit or constrict attack deals acid
+damage.
+
+**Constrict (Ex)**: An ochre jelly deals automatic slam and
+acid damage with a successful [grapple](specialAttacks.html#grapple) check.
+
+**Improved Grab (Ex)**: To use this ability, an ochre jelly
+must hit with its slam attack. It can then attempt to start a
+[grapple](specialAttacks.html#grapple) as a free action without
+provoking an attack of opportunity. If it wins the grapple check,
+it establishes a hold and can constrict.
+
+**Split (Ex)**: Slashing and piercing weapons and electricity
+attacks deal no damage to an ochre jelly. Instead the creature
+splits into two identical jellies, each with half of the
+original's current hit points (round down). A jelly with 10 hit
+points or less cannot be further split and dies if reduced to 0 it
+points.
+
+**Skills**: An ochre jelly has a +8 racial bonus on [Climb](skillsAll.html#climb)
+checks and can always choose to take 10 on a Climb check, even if
+rushed or threatened.
+
+## Lore
+
+The fungal growth encountered deep within the underways is a nightmare made manifest; it possesses no definable shape, yet its surface seems ever-aware of vibrations. Apprentices whisper that these shifting masses are driven by an insatiable hunger, slowly consuming all organic matter it brushes against. Beware the slow seep of its substance; whatever bonds with these gelatinous horrors risks dissolution into a sticky, corrosive waste. Even seasoned explorers find themselves unnerved by the silent, relentless efficiency of their amorphous hunters.

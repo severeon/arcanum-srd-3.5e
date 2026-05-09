@@ -1,0 +1,16 @@
+---
+id: srd.feature.divine-grace
+entity_type: feature
+properties:
+  name: "Divine Grace"
+  category: computed
+  computed_views:
+    - { path: character.saves.fort, formula: "cha_mod", stack_rule: Untyped, source: divine_grace }
+    - { path: character.saves.ref,  formula: "cha_mod", stack_rule: Untyped, source: divine_grace }
+    - { path: character.saves.will, formula: "cha_mod", stack_rule: Untyped, source: divine_grace }
+tags: [type:feature, category:computed, source:phb]
+---
+
+# Divine Grace (Su)
+
+At 2nd level, a paladin gains a bonus equal to her Charisma bonus (if any) on all saving throws.

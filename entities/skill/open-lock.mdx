@@ -1,0 +1,62 @@
+---
+id: srd.skill.open-lock
+entity_type: skill
+properties:
+  untrained: 'You cannot pick locks untrained, but you
+
+    might successfully force them open'
+  ability: dex
+  name: Open Lock
+  key_ability: dex
+  trained_only: true
+  armor_check_penalty: false
+  description: Attempting an Open Lock check without a set of thieves' tools imposes a --2 circumstance penalty on the check, even if a simple tool is employed. If you use masterwork thieves' tools, you gain a +2 circumstance bonus on the check.
+  check: "The DC for opening a lock varies from 20 to 40, depending on\nthe quality of the lock, as given on the table below.\n\n  ------------------ ---- -------------- ----\n  Lock               DC   Lock           DC\n  Very simple lock   20   Good lock      30\n  Average lock       25   Amazing lock   40\n  ------------------ ---- -------------- ----"
+  action: Opening a lock is a full-round action.
+  special: 'If you have the Nimble Fingers feat, you get a +2 bonus on
+
+    Open Lock checks.'
+  synergies:
+  - 'Nimble Fingers: +2 bonus'
+  meta: Dex; Trained Only)
+  enrichment:
+    tagline: Dexterous hands bypass defenses where brute force fails
+    enriched_at: '2026-04-21T18:57:04Z'
+    enriched_from_hash: sha256:6be66a5e3b536e16882df5ad34d6f8e71e7d8a2ea68f814c807717ee07917efa
+tags:
+- source:srd
+- category:skill
+- ability:dex
+- trained_only:true
+- source:srd-3.5e
+- type:skill
+---
+
+## Open Lock [(Dex; Trained Only)]
+
+Attempting an Open Lock check without a set of thieves' tools imposes a --2 circumstance penalty on the check, even if a simple tool is employed. If you use masterwork thieves' tools, you gain a +2 circumstance bonus on the check.
+
+### Check
+The DC for opening a lock varies from 20 to 40, depending on
+the quality of the lock, as given on the table below.
+
+  ------------------ ---- -------------- ----
+  Lock               DC   Lock           DC
+  Very simple lock   20   Good lock      30
+  Average lock       25   Amazing lock   40
+  ------------------ ---- -------------- ----
+
+### Action
+Opening a lock is a full-round action.
+
+### Special
+If you have the Nimble Fingers feat, you get a +2 bonus on
+Open Lock checks.
+
+### Untrained
+You cannot pick locks untrained, but you might
+successfully force them open.
+
+## Lore
+
+A master locksmith’s trade demands a delicacy of touch few can match; even the smoothest hand risks mangling delicate tumblers. Without the fine instruments of a trained rogue, forcing the mechanism is a clumsy endeavor prone to snagging. However, possessing masterwork tools grants an almost supernatural aptitude for the intricate dance of warding and pin-setting, allowing true experts to turn stubborn mechanisms with effortless grace.

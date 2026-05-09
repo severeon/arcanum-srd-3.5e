@@ -1,0 +1,164 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+title: Object Entity Schema
+description: Schema for object entities (weapons, armor, items, equipment)
+
+type: object
+required: [id, entity_type, properties]
+properties:
+  id:
+    type: string
+    description: Unique identifier for the object
+  entity_type:
+    type: string
+    const: "object"
+  tags:
+    type: array
+    items:
+      type: string
+  properties:
+    type: object
+    required: [name]
+    properties:
+      name:
+        type: string
+        description: Display name
+      description:
+        type: string
+        description: Human-readable description
+      source:
+        type: string
+        description: Rule source (e.g., PHB, DMG)
+      category:
+        type: string
+        description: Item category
+      subtype:
+        type: string
+        description: Item subtype (e.g., martial, simple, light)
+      cost:
+        description: Monetary cost (string like "50 gp" or structured object)
+        oneOf:
+          - type: string
+          - type: object
+            properties:
+              quantity:
+                type: number
+              unit:
+                type: string
+                enum: [gp, sp, cp]
+      weight:
+        description: Weight (string like "4 lb." or number in pounds)
+        oneOf:
+          - type: string
+          - type: number
+      damage:
+        type: string
+        description: Damage dice (e.g., "1d8")
+      damage_type:
+        type: string
+        description: Damage type (e.g., slashing, piercing)
+      critical:
+        type: string
+        description: Critical threat/range (e.g., "19-20/x2")
+      range_increment:
+        description: Range increment (string like "80 ft." or integer in feet)
+        oneOf:
+          - type: string
+          - type: integer
+      ammunition:
+        type: string
+        description: Ammunition type
+      armor_class:
+        description: AC bonus from armor
+        oneOf:
+          - type: integer
+          - type: string
+      armor_check_penalty:
+        description: AC check penalty
+        oneOf:
+          - type: integer
+          - type: string
+      max_dex_bonus:
+        description: Maximum Dexterity bonus
+        oneOf:
+          - type: integer
+          - type: string
+      arcane_spell_failure:
+        description: Arcane spell failure chance (%)
+        oneOf:
+          - type: integer
+          - type: string
+      speed:
+        description: Speed penalty in feet
+        oneOf:
+          - type: integer
+          - type: string
+      properties:
+        type: array
+        items:
+          type: string
+        description: Special properties (e.g., melee, thrown)
+      equipped_slot:
+        type: string
+        description: Which slot this occupies when equipped
+      magical_bonus:
+        type: integer
+        description: Enhancement bonus if magical
+      requires_attunement:
+        type: boolean
+        description: Whether item requires attunement
+      caster_level:
+        type: integer
+        description: Caster level for magic items
+      aura:
+        type: string
+        description: "Magic aura (e.g., 'moderate transmutation')"
+      creation_prerequisites:
+        type: array
+        items:
+          type: string
+        description: Prerequisites to craft the item
+      slot:
+        type: string
+        enum: [head, face, throat, shoulders, body, torso, waist, arms, hands, ring, feet, none]
+        description: Body slot for wondrous items
+  subscriptions:
+    type: array
+    items:
+      $ref: "#/types/subscription"
+  computed_views:
+    type: array
+    items:
+      $ref: "#/types/computed_view"
+
+types:
+  subscription:
+    type: object
+    required: [trigger, effects]
+    properties:
+      trigger:
+        type: string
+      predicate:
+        type: object
+      effects:
+        type: array
+        items:
+          type: object
+      plugin:
+        type: string
+      config:
+        type: object
+  computed_view:
+    type: object
+    required: [path, inputs, formula]
+    properties:
+      path:
+        type: string
+      inputs:
+        type: array
+        items:
+          type: string
+      formula:
+        type: string
+      source:
+        type: string

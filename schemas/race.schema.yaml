@@ -1,0 +1,204 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+# NOTE: This schema uses a `types:` key (not standard JSON Schema `$defs`) to match the
+# pack convention established by mechanic.schema.yaml and rule.schema.yaml. The Rust
+# `jsonschema 0.29` crate resolves `$ref: "#/types/X"` via JSON Pointer, so this works
+# at runtime. Do NOT rename `types:` to `$defs:` — it would break downstream consumers
+# that depend on the convention.
+
+title: Race Entity Schema
+description: >
+  Schema for race entities (entity_type: race). Races define the biological and
+  cultural template applied to a character: size, speed, ability modifiers,
+  on-select feature grants, and racial traits. Legacy codegen-sourced race files
+  may use alternate field shapes (la, rhd, bonuses object, physical block) —
+  those are permitted via additionalProperties: true and permissive oneOf shapes.
+
+type: object
+required: [id, entity_type, properties]
+properties:
+  id:
+    type: string
+    description: Unique identifier for the race (e.g. srd.race.dwarf)
+  entity_type:
+    type: string
+    const: "race"
+  tags:
+    type: array
+    items:
+      type: string
+    description: Arbitrary tags (e.g. type:race, source:phb, size:medium)
+  extends:
+    type: array
+    items:
+      type: string
+    description: IDs of entities this race extends
+  properties:
+    type: object
+    properties:
+      name:
+        type: string
+        description: Display name of the race
+      category:
+        type: string
+        description: Broad racial category (e.g. Humanoid, Planetouched, Human Variants)
+      type:
+        type: string
+        description: Creature type (e.g. humanoid, outsider)
+      subtype:
+        type: string
+        description: Creature subtype (e.g. dwarf, elf)
+      size:
+        type: string
+        description: Size category (e.g. small, medium, large)
+      base_speed:
+        type: integer
+        description: Base land speed in feet
+      ability_modifiers:
+        type: array
+        description: Operations applied to ability scores when race is selected
+        items:
+          $ref: "#/types/operation"
+      on_select:
+        type: array
+        description: Operations applied when race is selected (feature grants, etc.)
+        items:
+          $ref: "#/types/operation"
+      traits:
+        type: array
+        description: List of racial trait names or descriptions
+        items:
+          type: string
+      # Legacy codegen fields — tolerated
+      la:
+        type: integer
+        description: Level adjustment
+      rhd:
+        type: integer
+        description: Racial hit dice count
+      rhdType:
+        type: integer
+        description: Racial hit die type (e.g. 8 for d8)
+      bonuses:
+        description: >
+          Legacy ability bonus map or array. Permissive — may be an object
+          with ability keys or an array.
+      physical:
+        type: object
+        description: Legacy physical characteristics block (size, height, weight, age)
+        additionalProperties: true
+    additionalProperties: true
+
+types:
+  operation:
+    type: object
+    required: [op, path]
+    properties:
+      op:
+        type: string
+        enum: [Set, Add, Sub, Multiply, Grant, Revoke, Push, Pop, Clear]
+        description: Operation code
+      target:
+        type: string
+        default: char
+        description: Target of the operation
+      path:
+        type: string
+        description: Dot-notation path into the target's state tree
+      value:
+        description: Value to apply (number, string, bool, or {formula:...} object)
+        oneOf:
+          - type: number
+          - type: string
+          - type: boolean
+          - type: object
+      stack_rule:
+        description: Stacking category; null or a named string
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string
+        description: ID of the entity contributing this operation
+      condition:
+        type: object
+        description: Optional predicate gating this operation
+
+  constraint:
+    type: object
+    required: [target, value]
+    properties:
+      target:
+        type: string
+        description: >
+          Path being tested, e.g. "$target.alignment" or
+          "character.abilities.str.score"
+      value:
+        type: object
+        description: >
+          Predicate object with one of: equals, min, max, range,
+          aligned_with, includes, not_includes
+        minProperties: 1
+
+  choice:
+    type: object
+    required: [from, on_select, timing]
+    properties:
+      pick:
+        description: >
+          Number of entities to pick from the pool. Integer is a static count;
+          object-with-formula is a runtime-evaluated count.
+        oneOf:
+          - type: integer
+            minimum: 1
+          - type: object
+            required: [formula]
+            properties:
+              formula:
+                type: string
+        default: 1
+      from:
+        type: object
+        required: [entity_type]
+        properties:
+          entity_type:
+            type: string
+          tag_filter:
+            type: object
+          candidate_filter:
+            oneOf:
+              - type: array
+                items:
+                  type: object
+              - type: string
+                enum: [prereqs_satisfied]
+      on_select:
+        type: array
+        items:
+          $ref: "#/types/operation"
+      timing:
+        type: string
+      wizard_component:
+        type: string
+      repeatable:
+        type: boolean
+        default: false
+
+  computed_view:
+    type: object
+    required: [path, formula]
+    properties:
+      path:
+        type: string
+      formula:
+        type: string
+      inputs:
+        type: array
+        items:
+          type: string
+      stack_rule:
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string

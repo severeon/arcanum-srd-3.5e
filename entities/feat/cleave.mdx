@@ -1,0 +1,70 @@
+---
+id: srd.feat.cleave
+entity_type: feat
+properties:
+  prerequisites: Str 13, Power Attack
+  benefit: 'If you deal a creature enough damage to make
+
+    it drop (typically by dropping it to below 0 hit points or killing it),
+
+    you get an immediate, extra melee attack against another creature
+
+    within reach. You cannot take a 5-foot step before making this extra
+
+    attack. The extra attack is with the same weapon and at the same bonus
+
+    as the attack that dropped the previous creature. You can use this
+
+    ability once per round'
+  special: 'A fighter may select Cleave as one of his
+
+    fighter bonus feats'
+  feat_type: general
+  name: Cleave
+  prereqs:
+    bab: 1
+    feats:
+    - Power Attack
+  bonusFeatFor:
+  - Fighter
+  - Knight
+  unlocks:
+  - Great Cleave
+  - Greater Cleave
+  constraints:
+    - "$all_of":
+        - { target: character.abilities.str.score, value: { min: 13 } }
+        - { target: character.feats, value: { includes: srd.feat.power-attack } }
+  enrichment:
+    tagline: When one falls, your blade hungers for the next
+    enriched_at: '2026-04-21T14:02:53Z'
+    enriched_from_hash: sha256:dce73f9e82dd36577926b2b3b672c40a93f4f720788e30c0059a818c7c1f2fd6
+tags:
+- source:phb
+- combat
+- fighter
+- source:srd-3.5e
+- type:feat
+- combat-feat
+- general-feat
+- fighter-bonus
+---
+
+##### CLEAVE [GENERAL]
+
+**Prerequisites**: Str 13, Power Attack.
+
+**Benefit**: If you deal a creature enough damage to make
+it drop (typically by dropping it to below 0 hit points or killing it),
+you get an immediate, extra melee attack against another creature
+within reach. You cannot take a 5-foot step before making this extra
+attack. The extra attack is with the same weapon and at the same bonus
+as the attack that dropped the previous creature. You can use this
+ability once per round.
+
+**Special**: A fighter may select Cleave as one of his
+fighter bonus feats.
+
+## Lore
+
+When the first enemy falls, something awakens in seasoned warriors — a hunger that eclipses mere skill. Veterans of the old kingdoms speak of champions entering a state where each kill feeds the next, the fury building like a wave that cannot be stopped until every foe lies still. Young apprentices often mistake this for simple rage, but the wise know it is something far more deliberate — a calculated surrender to momentum that transforms a routine fight into something terrifying to witness.

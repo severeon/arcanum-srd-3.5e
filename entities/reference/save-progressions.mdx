@@ -1,0 +1,36 @@
+---
+id: srd.reference.save-progressions
+entity_type: reference
+properties:
+  name: "Saving Throw Progressions"
+  format: csv
+  columns:
+    class_level: { type: integer, primary_key: true }
+    good: { type: integer, label: "Good Save" }
+    poor: { type: integer, label: "Poor Save" }
+tags: [type:reference, category:class-table, source:srd]
+---
+
+```csv
+class_level,good,poor
+1,2,0
+2,3,0
+3,3,1
+4,4,1
+5,4,1
+6,5,2
+7,5,2
+8,6,2
+9,6,3
+10,7,3
+11,7,3
+12,8,4
+13,8,4
+14,9,4
+15,9,5
+16,10,5
+17,10,5
+18,11,6
+19,11,6
+20,12,6
+```

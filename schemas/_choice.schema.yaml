@@ -1,0 +1,110 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+title: Choice Fragment Schema
+description: >
+  Canonical shape for a choice: block on a feature entity. Describes the
+  pick-from-a-pool mechanic used by paladin-deity-link, fighter-bonus-feat,
+  and similar features. This is a shared fragment (not a standalone entity
+  validator); entity schemas embed a local copy under their own types: section
+  for runtime use.
+
+type: object
+required: [from, on_select, timing]
+properties:
+  pick:
+    description: >
+      Number of entities to pick from the pool. Integer is a static count;
+      object-with-formula is a runtime-evaluated count (e.g. {formula: int_mod}).
+    oneOf:
+      - type: integer
+        minimum: 1
+      - type: object
+        required: [formula]
+        properties:
+          formula:
+            type: string
+    default: 1
+  from:
+    type: object
+    required: [entity_type]
+    description: Describes the pool of candidates
+    properties:
+      entity_type:
+        type: string
+        description: >
+          The entity_type to draw candidates from, e.g. "feat", "deity",
+          "skill", "spell".
+      tag_filter:
+        type: object
+        description: >
+          Restricts candidates by tag. Evaluated before candidate_filter.
+        properties:
+          include:
+            type: array
+            items:
+              type: string
+            description: Candidates must have all of these tags
+          exclude:
+            type: array
+            items:
+              type: string
+            description: Candidates must not have any of these tags
+      candidate_filter:
+        description: >
+          Additional filter applied to each candidate. Either:
+            - An array of constraint records (each {target, value}) that
+              must all pass for the candidate to be eligible.
+            - The string "prereqs_satisfied", which delegates to the
+              engine's prerequisite checker.
+        oneOf:
+          - type: array
+            items:
+              type: object
+              required: [target, value]
+              properties:
+                target:
+                  type: string
+                value:
+                  type: object
+          - type: string
+            enum: [prereqs_satisfied]
+  on_select:
+    type: array
+    description: Operations to apply when the player makes a selection
+    items:
+      type: object
+      required: [op, path]
+      properties:
+        op:
+          type: string
+          enum: [Set, Add, Sub, Multiply, Grant, Revoke, Push, Pop, Clear]
+        target:
+          type: string
+        path:
+          type: string
+        value: {}
+        stack_rule:
+          oneOf:
+            - type: string
+            - type: "null"
+        source:
+          type: string
+  timing:
+    type: string
+    description: >
+      When this choice is presented to the player. Known values:
+      at_class_select, at_grant, at_level_up, at_creation. Additional
+      values are allowed for extensibility.
+  wizard_component:
+    type: string
+    description: >
+      Identifier of the frontend wizard component that handles this choice,
+      e.g. "deity-picker", "feat-picker", "alignment-selector".
+      Required for wizard UI integration but may be omitted for choices that
+      have no specific UI step (e.g. choices resolved by formula at runtime).
+  repeatable:
+    type: boolean
+    default: false
+    description: >
+      If true, this choice is offered again each time its trigger fires
+      (e.g. fighter-bonus-feat repeats on each even level).

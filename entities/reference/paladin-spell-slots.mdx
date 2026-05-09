@@ -1,0 +1,38 @@
+---
+id: srd.reference.paladin-spell-slots
+entity_type: reference
+properties:
+  name: "Paladin Spells Per Day"
+  format: csv
+  columns:
+    class_level: { type: integer, primary_key: true }
+    l1: { type: integer, label: "1st" }
+    l2: { type: integer, label: "2nd" }
+    l3: { type: integer, label: "3rd" }
+    l4: { type: integer, label: "4th" }
+tags: [type:reference, category:class-table, class:paladin, source:srd]
+---
+
+```csv
+class_level,l1,l2,l3,l4
+1,,,,
+2,,,,
+3,,,,
+4,0,,,
+5,1,,,
+6,1,,,
+7,1,0,,
+8,1,1,,
+9,2,1,,
+10,2,1,0,
+11,2,1,1,
+12,2,2,1,
+13,3,2,1,0
+14,3,2,2,1
+15,3,3,2,1
+16,4,3,2,2
+17,4,3,3,2
+18,4,4,3,3
+19,4,4,4,3
+20,4,4,4,4
+```

@@ -1,0 +1,23 @@
+---
+id: srd.rule.standard-multiclass
+entity_type: rule
+properties:
+  name: "Standard Multiclassing"
+  category: "character-creation"
+  resolution_policy:
+    target: class_combination
+    slot_count: 1
+    levels_per_slot: { op: as_assigned }
+    per_attribute:
+      hd:                  { op: from_slot_at_level }
+      bab:                 { op: sum_per_class_level }
+      saves:               { op: sum_per_class_level }
+      skill_points:        { op: from_slot_at_level }
+      class_skills:        { op: from_slot_at_level }
+      progression_ops:     { op: concat }
+tags: [type:rule, category:character-creation, source:srd]
+---
+
+# Standard Multiclassing
+
+Each class level grants only that class's progression. BAB and saves stack additively across classes per the 3.5e fractional rule. Skill points come from the class taken at this level. Class features are gained from each class as you take levels in it.

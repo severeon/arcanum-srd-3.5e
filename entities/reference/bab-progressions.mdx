@@ -1,0 +1,37 @@
+---
+id: srd.reference.bab-progressions
+entity_type: reference
+properties:
+  name: "Base Attack Bonus Progressions"
+  format: csv
+  columns:
+    class_level: { type: integer, primary_key: true }
+    full:   { type: integer, label: "Full" }
+    medium: { type: integer, label: "Medium" }
+    poor:   { type: integer, label: "Poor" }
+tags: [type:reference, category:class-table, source:srd]
+---
+
+```csv
+class_level,full,medium,poor
+1,1,0,0
+2,2,1,1
+3,3,2,1
+4,4,3,2
+5,5,3,2
+6,6,4,3
+7,7,5,3
+8,8,6,4
+9,9,6,4
+10,10,7,5
+11,11,8,5
+12,12,9,6
+13,13,9,6
+14,14,10,7
+15,15,11,7
+16,16,12,8
+17,17,12,8
+18,18,13,9
+19,19,14,9
+20,20,15,10
+```

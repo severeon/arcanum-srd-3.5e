@@ -1,0 +1,73 @@
+---
+id: srd.material.alchemical-silver
+entity_type: material
+properties:
+  name: Alchemical Silver
+  slug: alchemical-silver
+  applicable_items:
+  - type: ammunition
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 2
+      stack_rule: Additive
+    - op: Grant
+      path: item.dr_bypass
+      value: silver
+  - type: light-weapon
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 20
+      stack_rule: Additive
+    - op: Grant
+      path: item.dr_bypass
+      value: silver
+  - type: one-handed-weapon-or-one-head-of-a-double-weapon
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 90
+      stack_rule: Additive
+  - type: two-handed-weapon-or-both-heads-of-a-double-weapon
+    modifiers:
+    - op: Add
+      path: item.cost
+      value: 180
+      stack_rule: Additive
+  common_modifiers:
+  - op: Set
+    path: item.hardness
+    value: 8
+  - op: Grant
+    path: item.dr_bypass
+    value: silver
+  - op: Add
+    path: wielder.melee_damage
+    value: -1
+    stack_rule: Additive
+  enrichment:
+    tagline: Silvered steel sings a song against beastly hide and fang
+    enriched_at: '2026-04-21T18:46:15Z'
+    enriched_from_hash: sha256:c8fccaf6e60e96e0b607de57bc52a5d4abaeedba5606decc02ef1466e7c25c10
+tags:
+- source:srd-3.5e
+- type:material
+---
+
+**Silver, Alchemical**: A complex process involving
+metallurgy and alchemy can bond silver to a weapon made of steel so
+that it bypasses the damage reduction of creatures such as lycanthropes.
+
+On a successful attack with a silvered weapon, the wielder
+takes a –1 penalty on the damage roll (with the usual minimum of 1
+point of damage). The alchemical silvering process can’t be applied to
+nonmetal items, and it doesn’t work on rare metals such as adamantine,
+cold iron, and mithral.
+
+Alchemical silver has 10 hit points per inch of thickness and
+hardness 8.
+
+## Lore
+
+The old smiths whisper that this subtle sheen, a dance between fire and arcane chemistry, does more than merely beautify the blade. To see steel washed in this lunar gleam is to recognize a pact against the feral blood that stalks these wild lands. While some warriors mourn the slight lessening of their strike’s might, experienced hunters know that precision matters more than brute force against the cursed. This silvered edge is a ward woven into the metal, capable of finding the vulnerable heart beneath even the toughest beast's hide.

@@ -1,0 +1,326 @@
+---
+id: srd.class.sorcerer
+entity_type: class
+properties:
+  alignment: Any
+  weapon_and_armor_proficiency: 'Sorcerers are proficient
+
+    with all simple weapons. They are not proficient with any type of armor
+
+    or shield. Armor of any type interferes with a sorcerer’s gestures,
+
+    which can cause his spells with somatic components to fail'
+  spells: 'A sorcerer casts arcane spells which are drawn
+
+    primarily from thesorcerer/wizard spell list. He can cast any spell he
+
+    knows without preparing it ahead of time, the way a wizard or a cleric
+
+    must (see below)'
+  familiar: 'A sorcerer can obtain afamiliar.
+
+    Doing so takes 24 hours and
+
+    uses up magical materials that cost 100 gp. A familiar is a magical
+
+    beast that resembles a small animal and is unusually tough and
+
+    intelligent. The creature serves as a companion and servant'
+  class_skills:
+  - Bluff
+  - Concentration
+  - Craft
+  - Knowledge
+  - Profession
+  - Spellcraft
+  level_progression:
+  - level: '0'
+    baseattack_bonus: 1st
+    fortsave: 2nd
+    refsave: 3rd
+    willsave: 4th
+    special: 5th
+    spells_per_day: 9th
+  - level: 1st
+    baseattack_bonus: '+0'
+    fortsave: '+0'
+    refsave: '+0'
+    willsave: '+2'
+    special: Summon familiar
+    spells_per_day: —
+  - level: 2nd
+    baseattack_bonus: '+1'
+    fortsave: '+0'
+    refsave: '+0'
+    willsave: '+3'
+    special: ''
+    spells_per_day: —
+  - level: 3rd
+    baseattack_bonus: '+1'
+    fortsave: '+1'
+    refsave: '+1'
+    willsave: '+3'
+    special: ''
+    spells_per_day: —
+  - level: 4th
+    baseattack_bonus: '+2'
+    fortsave: '+1'
+    refsave: '+1'
+    willsave: '+4'
+    special: ''
+    spells_per_day: —
+  - level: 5th
+    baseattack_bonus: '+2'
+    fortsave: '+1'
+    refsave: '+1'
+    willsave: '+4'
+    special: ''
+    spells_per_day: —
+  - level: 6th
+    baseattack_bonus: '+3'
+    fortsave: '+2'
+    refsave: '+2'
+    willsave: '+5'
+    special: ''
+    spells_per_day: —
+  - level: 7th
+    baseattack_bonus: '+3'
+    fortsave: '+2'
+    refsave: '+2'
+    willsave: '+5'
+    special: ''
+    spells_per_day: —
+  - level: 8th
+    baseattack_bonus: '+4'
+    fortsave: '+2'
+    refsave: '+2'
+    willsave: '+6'
+    special: ''
+    spells_per_day: —
+  - level: 9th
+    baseattack_bonus: '+4'
+    fortsave: '+3'
+    refsave: '+3'
+    willsave: '+6'
+    special: ''
+    spells_per_day: —
+  - level: 10th
+    baseattack_bonus: '+5'
+    fortsave: '+3'
+    refsave: '+3'
+    willsave: '+7'
+    special: ''
+    spells_per_day: —
+  - level: 11th
+    baseattack_bonus: '+5'
+    fortsave: '+3'
+    refsave: '+3'
+    willsave: '+7'
+    special: ''
+    spells_per_day: —
+  - level: 12th
+    baseattack_bonus: +6/+1
+    fortsave: '+4'
+    refsave: '+4'
+    willsave: '+8'
+    special: ''
+    spells_per_day: —
+  - level: 13th
+    baseattack_bonus: +6/+1
+    fortsave: '+4'
+    refsave: '+4'
+    willsave: '+8'
+    special: ''
+    spells_per_day: —
+  - level: 14th
+    baseattack_bonus: +7/+2
+    fortsave: '+4'
+    refsave: '+4'
+    willsave: '+9'
+    special: ''
+    spells_per_day: —
+  - level: 15th
+    baseattack_bonus: +7/+2
+    fortsave: '+5'
+    refsave: '+5'
+    willsave: '+9'
+    special: ''
+    spells_per_day: —
+  - level: 16th
+    baseattack_bonus: +8/+3
+    fortsave: '+5'
+    refsave: '+5'
+    willsave: '+10'
+    special: ''
+    spells_per_day: —
+  - level: 17th
+    baseattack_bonus: +8/+3
+    fortsave: '+5'
+    refsave: '+5'
+    willsave: '+10'
+    special: ''
+    spells_per_day: —
+  - level: 18th
+    baseattack_bonus: +9/+4
+    fortsave: '+6'
+    refsave: '+6'
+    willsave: '+11'
+    special: ''
+    spells_per_day: '3'
+  - level: 19th
+    baseattack_bonus: +9/+4
+    fortsave: '+6'
+    refsave: '+6'
+    willsave: '+11'
+    special: ''
+    spells_per_day: '4'
+  - level: 20th
+    baseattack_bonus: +10/+5
+    fortsave: '+6'
+    refsave: '+6'
+    willsave: '+12'
+    special: ''
+    spells_per_day: '6'
+  skill_points: 2
+  skill_points_per_level: 2
+  alignment_restriction: Any
+  name: Sorcerer
+  source: PHB
+  hd: 4
+  bab: poor
+  saves:
+    fort: poor
+    ref: poor
+    will: good
+  skillPoints: 2
+  classSkills:
+  - Bluff
+  - Concentration
+  - Craft
+  - Knowledge(Arcana)
+  - Profession
+  - Spellcraft
+  specialAbilities:
+  - Arcane Spellcasting (Charisma)
+  - Familiar
+  proficiencies:
+  - clsLvl: 1
+    profs:
+    - 'Prof: Simple Weapons'
+  variants:
+  - name: Sorcerer (Focused Specialist)
+    slug: sorcerer-focused-specialist
+  - name: Sorcerer (Wild Mage variant)
+    slug: sorcerer-wild-mage-variant
+  - name: Sorcerer (Battle)
+    slug: sorcerer-battle
+  enrichment:
+    tagline: Raw power surges through this caster born of innate, volatile bloodline magic
+    enriched_at: '2026-04-21T18:22:44Z'
+    enriched_from_hash: sha256:4db32aee30d28e15e7f87293125602f4ff19689dee4a91e79d87b1b7420c398c
+tags:
+- source:phb
+- role:caster
+- role:caster
+- source:srd-3.5e
+- type:class
+---
+
+**Alignment**:
+Any.
+
+**Hit Die**: d4.
+
+###### Class Skills
+
+The sorcerer’s class skills (and the key
+ability for each skill) are [Bluff](skillsAll.html#bluff)
+(Cha), [Concentration](skillsAll.html#concentration) (Con), [Craft](skillsAll.html#craft)
+(Int), [Knowledge](skillsAll.html#knowledge) (arcana) (Int), [Profession](skillsAll.html#profession)
+(Wis), and [Spellcraft](skillsAll.html#spellcraft) (Int).
+
+**Skill Points at 1st Level**: (2 + Int modifier) x 4.
+
+**Skill Points at Each Additional Level**: 2 + Int modifier.
+
+**Table: The Sorcerer**
+
+**Table: Sorcerer Spells Known**
+
+###### Class Features
+
+All of the following are class features of the
+sorcerer.
+
+**Weapon and Armor Proficiency**: Sorcerers are proficient
+with all simple weapons. They are not proficient with any type of armor
+or shield. Armor of any type interferes with a sorcerer’s gestures,
+which can cause his spells with somatic components to fail.
+
+**Spells**: A sorcerer casts arcane spells which are drawn
+primarily from the [sorcerer/wizard spell list](wizardSpells.html). He can cast any spell he
+knows without preparing it ahead of time, the way a wizard or a cleric
+must (see below).
+
+To learn or cast a spell, a sorcerer must have a Charisma
+score equal to at least 10 + the spell level. The Difficulty Class for
+a saving throw against a sorcerer’s spell is 10 + the spell level + the
+sorcerer’s Charisma modifier.
+
+Like other spellcasters, a sorcerer can cast only a certain
+number of spells of each spell level per day. His base daily spell
+allotment is given on Table: The Sorcerer. In addition, he receives
+bonus spells per day if he has a high Charisma score.
+
+A sorcerer’s selection of spells is extremely limited. A
+sorcerer begins play knowing four 0-level spells and two 1st-level
+spells of your choice. At each new sorcerer level, he gains one or more
+new spells, as indicated on Table: Sorcerer Spells Known. (Unlike
+spells per day, the number of spells a sorcerer knows is not affected
+by his Charisma score; the numbers on Table: Sorcerer Spells Known are
+fixed.) These new spells can be common spells chosen from the
+sorcerer/wizard spell list, or they can be unusual spells that the
+sorcerer has gained some understanding of by study. The sorcerer can’t
+use this method of spell acquisition to learn spells at a faster rate,
+however.
+
+Upon reaching 4th level, and at every even-numbered sorcerer
+level after that (6th, 8th, and so on), a sorcerer can choose to learn
+a new spell in place of one he already knows. In effect, the sorcerer
+“loses” the old spell in exchange for the new one. The new spell’s
+level must be the same as that of the spell being exchanged, and it
+must be at least two levels lower than the highest-level sorcerer spell
+the sorcerer can cast. A sorcerer may swap only a single spell at any
+given level, and must choose whether or not to swap the spell at the
+same time that he gains new spells known for the level.
+
+Unlike a wizard or a cleric, a sorcerer need not prepare his
+spells in advance. He can cast any spell he knows at any time, assuming
+he has not yet used up his spells per day for that spell level. He does
+not have to decide ahead of time which spells he’ll cast.
+
+**Familiar**: A sorcerer can obtain a [familiar](wizard.html#familiars).
+Doing so takes 24 hours and
+uses up magical materials that cost 100 gp. A familiar is a magical
+beast that resembles a small animal and is unusually tough and
+intelligent. The creature serves as a companion and servant.
+
+The sorcerer chooses the kind of familiar he gets. As the
+sorcerer advances in level, his familiar also increases in power.
+
+If the familiar dies or is dismissed by the sorcerer, the
+sorcerer must attempt a DC 15 Fortitude saving throw. Failure means he
+loses 200 experience points per sorcerer level; success reduces the
+loss to one-half that amount. However, a sorcerer’s experience point
+total can never go below 0 as the result of a familiar’s demise or
+dismissal. A slain or dismissed familiar cannot be replaced for a year
+and day. A slain familiar can be raised from the dead just as a
+character can be, and it does not lose a level or a Constitution point
+when this happy event occurs.
+
+A character with more than one class that grants a familiar
+may have only one familiar at a time.
+
+## Lore
+
+These individuals are vessels for raw, untamable power, their magic surging forth from the very blood that flows in their veins. Though they possess no deep academic knowledge, their innate connection to arcane forces allows them to wield powerful workings instantly. They do not labor over incantations beforehand, but rather draw upon a reservoir of inherent ability to shape the weave at will. A keen eye should note their slight frame, for they find comfort only in simple tools, lest heavy bindings hinder the flow of their internal tempest.

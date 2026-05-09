@@ -1,0 +1,21 @@
+---
+id: srd.feature.dwarven-bonus-languages
+entity_type: feature
+properties:
+  name: "Dwarven Bonus Languages"
+  category: granted
+  choice:
+    pick: { formula: int_mod }
+    from:
+      entity_type: language
+      tag_filter: { include: ["dwarven-bonus"] }
+    on_select:
+      - { op: Grant, target: char, path: character.proficiencies.language, value: $selected, source: dwarven-bonus-languages }
+    timing: at_creation
+    repeatable: false
+tags: [type:feature, category:language]
+---
+
+# Bonus Languages
+
+A dwarf may select bonus languages from: Giant, Gnome, Goblin, Orc, Terran, Undercommon. Number of languages = Int modifier (min 0).

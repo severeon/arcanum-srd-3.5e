@@ -1,0 +1,534 @@
+---
+id: srd.class.cleric
+entity_type: class
+properties:
+  source: PHB
+  bab: medium
+  saves:
+    fort: good
+    ref: poor
+    will: good
+  skillPoints: 2
+  classSkills:
+  - Concentration
+  - Craft
+  - Diplomacy
+  - Heal
+  - Knowledge(Arcana)
+  - Knowledge(History)
+  - Knowledge(Planes)
+  - Knowledge(Religion)
+  - Profession
+  - Spellcraft
+  specialAbilities:
+  - Spellcasting (Divine)
+  - Turn/Rebuke Undead
+  - Domain Powers
+  - Spontaneous Casting
+  proficiencies:
+  - clsLvl: 1
+    profs:
+    - 'Prof: Simple Weapons'
+    - 'Prof: All Armor'
+    - 'Prof: Shields'
+  variants:
+  - name: Cleric (Archivist)
+    slug: cleric-archivist
+  - name: Cleric (Favored Soul variant)
+    slug: cleric-favored-soul-variant
+  - name: Cleric (Healer variant)
+    slug: cleric-healer-variant
+  - name: Cleric (Spontaneous Domain Casting)
+    slug: cleric-spontaneous-domain-casting
+  - name: Cleric (Undead Lord)
+    slug: cleric-undead-lord
+  alignment: 'A cleric’s alignment must be
+
+    within one step of his deity’s (that is, it may be one step away on
+
+    either the lawful–chaotic axis or the good–evil axis, but not both). A
+
+    cleric may not be neutral unless his deity’s alignment is also neutral'
+  domains_and_class_skills: 'A cleric who chooses theAnimalorPlantdomain addsKnowledge(nature) (Int) to the
+
+    cleric
+
+    class skills listed above. A cleric who chooses theKnowledgedomain
+
+    adds all Knowledge (Int) skills to the list. A cleric who chooses theTraveldomain addsSurvival(Wis) to the list. A cleric who chooses theTrickerydomain addsBluff(Cha),Disguise(Cha), andHide(Dex) to the
+
+    list. See Deity, Domains, and Domain Spells, below, for more
+
+    information'
+  weapon_and_armor_proficiency: 'Clerics are proficient
+
+    with all simple weapons, with all types of armor (light, medium, and
+
+    heavy), and with shields (except tower shields)'
+  aura_ex: 'A cleric of a chaotic, evil, good, or lawful
+
+    deity has a particularly powerful aura corresponding to the deity’s
+
+    alignment (see the detect evil spell for details). Clerics who don’t
+
+    worship a specific deity but choose the Chaotic, Evil, Good, or Lawful
+
+    domain have a similarly powerful aura of the corresponding alignment'
+  spells: 'A cleric casts divine spells, which are drawn
+
+    from thecleric spell list. However, his alignment may restrict him
+
+    from casting certain spells opposed to his moral or ethical beliefs;
+
+    see Chaotic, Evil, Good, and Lawful Spells, below. A cleric must choose
+
+    and prepare his spells in advance (see below)'
+  deity_domains_and_domain_spells: 'A cleric’s deity
+
+    influences his alignment, what magic he can perform, his values, and
+
+    how others see him. A cleric chooses twodomainsfrom among those
+
+    belonging to his deity. A cleric can select an alignment domain (Chaos,
+
+    Evil, Good, or Law) only if his alignment matches that domain'
+  spontaneous_casting: 'A good cleric (or a neutral cleric
+
+    of a good deity) can channel stored spell energy into healing spells
+
+    that the cleric did not prepare ahead of time. The cleric can “lose”
+
+    any prepared spell that is not a domain spell in order to cast any cure
+
+    spell of the same spell level or lower (a cure spell is any spell with
+
+    “cure” in its name)'
+  chaotic_evil_good_and_lawful_spells: 'A cleric can’t
+
+    cast spells of an alignment opposed to his own or his deity’s (if he
+
+    has one). Spells associated with particular alignments are indicated by
+
+    the chaos, evil, good, and law descriptors in their spell descriptions'
+  turn_or_rebuke_undead_su: 'Any cleric, regardless of
+
+    alignment, has the power to affect undead creatures by channeling the
+
+    power of his faith through his holy (or unholy) symbol (see Turn or
+
+    Rebuke Undead)'
+  bonus_languages: 'A cleric’s bonus language options
+
+    include Celestial, Abyssal, and Infernal (the languages of good,
+
+    chaotic evil, and lawful evil outsiders, respectively). These choices
+
+    are in addition to the bonus languages available to the character
+
+    because of his race'
+  class_skills:
+  - Concentration
+  - Craft
+  - Diplomacy
+  - Heal
+  - Knowledge
+  - Profession
+  - Spellcraft
+  level_progression:
+  - level: '0'
+    baseattack_bonus: 1st
+    fortsave: 2nd
+    refsave: 3rd
+    willsave: 4th
+    special: 5th
+    spells_per_day1: 9th
+  - level: 1st
+    baseattack_bonus: '+0'
+    fortsave: '+2'
+    refsave: '+0'
+    willsave: '+2'
+    special: Turn or rebuke undead
+    spells_per_day1: —
+  - level: 2nd
+    baseattack_bonus: '+1'
+    fortsave: '+3'
+    refsave: '+0'
+    willsave: '+3'
+    special: ''
+    spells_per_day1: —
+  - level: 3rd
+    baseattack_bonus: '+2'
+    fortsave: '+3'
+    refsave: '+1'
+    willsave: '+3'
+    special: ''
+    spells_per_day1: —
+  - level: 4th
+    baseattack_bonus: '+3'
+    fortsave: '+4'
+    refsave: '+1'
+    willsave: '+4'
+    special: ''
+    spells_per_day1: —
+  - level: 5th
+    baseattack_bonus: '+3'
+    fortsave: '+4'
+    refsave: '+1'
+    willsave: '+4'
+    special: ''
+    spells_per_day1: —
+  - level: 6th
+    baseattack_bonus: '+4'
+    fortsave: '+5'
+    refsave: '+2'
+    willsave: '+5'
+    special: ''
+    spells_per_day1: —
+  - level: 7th
+    baseattack_bonus: '+5'
+    fortsave: '+5'
+    refsave: '+2'
+    willsave: '+5'
+    special: ''
+    spells_per_day1: —
+  - level: 8th
+    baseattack_bonus: +6/+1
+    fortsave: '+6'
+    refsave: '+2'
+    willsave: '+6'
+    special: ''
+    spells_per_day1: —
+  - level: 9th
+    baseattack_bonus: +6/+1
+    fortsave: '+6'
+    refsave: '+3'
+    willsave: '+6'
+    special: ''
+    spells_per_day1: —
+  - level: 10th
+    baseattack_bonus: +7/+2
+    fortsave: '+7'
+    refsave: '+3'
+    willsave: '+7'
+    special: ''
+    spells_per_day1: —
+  - level: 11th
+    baseattack_bonus: +8/+3
+    fortsave: '+7'
+    refsave: '+3'
+    willsave: '+7'
+    special: ''
+    spells_per_day1: —
+  - level: 12th
+    baseattack_bonus: +9/+4
+    fortsave: '+8'
+    refsave: '+4'
+    willsave: '+8'
+    special: ''
+    spells_per_day1: —
+  - level: 13th
+    baseattack_bonus: +9/+4
+    fortsave: '+8'
+    refsave: '+4'
+    willsave: '+8'
+    special: ''
+    spells_per_day1: —
+  - level: 14th
+    baseattack_bonus: +10/+5
+    fortsave: '+9'
+    refsave: '+4'
+    willsave: '+9'
+    special: ''
+    spells_per_day1: —
+  - level: 15th
+    baseattack_bonus: +11/+6/+1
+    fortsave: '+9'
+    refsave: '+5'
+    willsave: '+9'
+    special: ''
+    spells_per_day1: —
+  - level: 16th
+    baseattack_bonus: +12/+7/+2
+    fortsave: '+10'
+    refsave: '+5'
+    willsave: '+10'
+    special: ''
+    spells_per_day1: —
+  - level: 17th
+    baseattack_bonus: +12/+7/+2
+    fortsave: '+10'
+    refsave: '+5'
+    willsave: '+10'
+    special: ''
+    spells_per_day1: 1+1
+  - level: 18th
+    baseattack_bonus: +13/+8/+3
+    fortsave: '+11'
+    refsave: '+6'
+    willsave: '+11'
+    special: ''
+    spells_per_day1: 2+1
+  - level: 19th
+    baseattack_bonus: +14/+9/+4
+    fortsave: '+11'
+    refsave: '+6'
+    willsave: '+11'
+    special: ''
+    spells_per_day1: 3+1
+  - level: 20th
+    baseattack_bonus: +15/+10/+5
+    fortsave: '+12'
+    refsave: '+6'
+    willsave: '+12'
+    special: ''
+    spells_per_day1: 4+1
+  - level: '1In addition to the stated number of
+
+      spells per day for 1st- through 9th-level spells, a cleric gets a
+
+      domain spell for each spell level, starting at 1st.The “+1” in the entries on this table represents that spell. Domain
+
+      spells are in addition to any bonus spells the cleric may receive for
+
+      having a high Wisdom score.'
+    baseattack_bonus: '1In addition to the stated number of
+
+      spells per day for 1st- through 9th-level spells, a cleric gets a
+
+      domain spell for each spell level, starting at 1st.The “+1” in the entries on this table represents that spell. Domain
+
+      spells are in addition to any bonus spells the cleric may receive for
+
+      having a high Wisdom score.'
+    fortsave: '1In addition to the stated number of
+
+      spells per day for 1st- through 9th-level spells, a cleric gets a
+
+      domain spell for each spell level, starting at 1st.The “+1” in the entries on this table represents that spell. Domain
+
+      spells are in addition to any bonus spells the cleric may receive for
+
+      having a high Wisdom score.'
+    refsave: '1In addition to the stated number of
+
+      spells per day for 1st- through 9th-level spells, a cleric gets a
+
+      domain spell for each spell level, starting at 1st.The “+1” in the entries on this table represents that spell. Domain
+
+      spells are in addition to any bonus spells the cleric may receive for
+
+      having a high Wisdom score.'
+    willsave: '1In addition to the stated number of
+
+      spells per day for 1st- through 9th-level spells, a cleric gets a
+
+      domain spell for each spell level, starting at 1st.The “+1” in the entries on this table represents that spell. Domain
+
+      spells are in addition to any bonus spells the cleric may receive for
+
+      having a high Wisdom score.'
+    special: '1In addition to the stated number of
+
+      spells per day for 1st- through 9th-level spells, a cleric gets a
+
+      domain spell for each spell level, starting at 1st.The “+1” in the entries on this table represents that spell. Domain
+
+      spells are in addition to any bonus spells the cleric may receive for
+
+      having a high Wisdom score.'
+    spells_per_day1: '1In addition to the stated number of
+
+      spells per day for 1st- through 9th-level spells, a cleric gets a
+
+      domain spell for each spell level, starting at 1st.The “+1” in the entries on this table represents that spell. Domain
+
+      spells are in addition to any bonus spells the cleric may receive for
+
+      having a high Wisdom score.'
+  hd: 8
+  skill_points: 2
+  skill_points_per_level: 2
+  alignment_restriction: 'A cleric’s alignment must be
+
+    within one step of his deity’s (that is, it may be one step away on
+
+    either the lawful–chaotic axis or the good–evil axis, but not both). A
+
+    cleric may not be neutral unless his deity’s alignment is also neutral'
+  name: CLERIC
+  enrichment:
+    tagline: Healer, warrior, and beacon of divine will guided by faith's iron law
+    enriched_at: '2026-04-21T19:48:23Z'
+    enriched_from_hash: sha256:912eaaa2aad09c7013b804e6edfa51da6abbefb049473c9c6f3708a4d2964faf
+tags:
+- source:srd-3.5e
+- type:class
+- source:phb
+- role:caster
+- role:psionic
+---
+
+**Alignment**:
+A cleric’s alignment must be
+within one step of his deity’s (that is, it may be one step away on
+either the lawful–chaotic axis or the good–evil axis, but not both). A
+cleric may not be neutral unless his deity’s alignment is also neutral.
+
+**Hit Die**: d8.
+
+###### Class Skills
+
+The cleric’s class skills (and the key ability
+for each skill) are [Concentration](skillsAll.html#concentration)
+(Con), [Craft](skillsAll.html#craft)
+(Int), [Diplomacy](skillsAll.html#diplomacy) (Cha), [Heal](skillsAll.html#heal)
+(Wis), [Knowledge](skillsAll.html#knowledge)
+(arcana/history/religion/the planes) (Int), [Profession](skillsAll.html#profession)
+(Wis), and [Spellcraft](skillsAll.html#spellcraft) (Int).
+
+**Domains and Class Skills**: A cleric who chooses the [Animal](clericDomains.html#animal)
+or [Plant](clericDomains.html#plant)
+domain adds [Knowledge](skillsAll.html#knowledge) (nature) (Int) to the
+cleric
+class skills listed above. A cleric who chooses the [Knowledge](clericDomains.html#knowledge)
+domain
+adds all Knowledge (Int) skills to the list. A cleric who chooses the [Travel](clericDomains.html#travel)
+domain adds [Survival](skillsAll.html#survival)
+(Wis) to the list. A cleric who chooses the [Trickery](clericDomains.html#trickery)
+domain adds [Bluff](skillsAll.html#bluff)
+(Cha), [Disguise](skillsAll.html#disguise) (Cha), and [Hide](skillsAll.html#hide)
+(Dex) to the
+list. See Deity, Domains, and Domain Spells, below, for more
+information.
+
+**Skill Points at 1st Level**: (2 + Int modifier) x 4.
+
+**Skill Points at Each Additional Level**: 2 + Int modifier.
+
+**Table: The Cleric**
+
+###### Class Features
+
+All of the following are class features of the
+cleric.
+
+**Weapon and Armor Proficiency**: Clerics are proficient
+with all simple weapons, with all types of armor (light, medium, and
+heavy), and with shields (except tower shields).
+
+A cleric who chooses the [War](clericDomains.html#war) domain receives the [Weapon
+Focus](featsAll.html#weapon-focus)
+feat related to his deity’s weapon as a bonus feat. He also receives
+the appropriate Martial Weapon Proficiency feat as a bonus feat, if the
+weapon falls into that category.
+
+**Aura (Ex)**: A cleric of a chaotic, evil, good, or lawful
+deity has a particularly powerful aura corresponding to the deity’s
+alignment (see the detect evil spell for details). Clerics who don’t
+worship a specific deity but choose the Chaotic, Evil, Good, or Lawful
+domain have a similarly powerful aura of the corresponding alignment.
+
+**Spells**: A cleric casts divine spells, which are drawn
+from the [cleric spell list](clericSpells.html). However, his alignment may restrict him
+from casting certain spells opposed to his moral or ethical beliefs;
+see Chaotic, Evil, Good, and Lawful Spells, below. A cleric must choose
+and prepare his spells in advance (see below).
+
+To prepare or cast a spell, a cleric must have a Wisdom score
+equal to at least 10 + the spell level. The Difficulty Class for a
+saving throw against a cleric’s spell is 10 + the spell level + the
+cleric’s Wisdom modifier.
+
+Like other spellcasters, a cleric can cast only a certain
+number of spells of each spell level per day. His base daily spell
+allotment is given on Table: The Cleric. In addition, he receives bonus
+spells per day if he has a high Wisdom score. A cleric also gets one
+domain spell of each spell level he can cast, starting at 1st level.
+When a cleric prepares a spell in a domain spell slot, it must come
+from one of his two domains (see Deities, Domains, and Domain Spells,
+below).
+
+Clerics meditate or pray for their spells. Each cleric must
+choose a time at which he must spend 1 hour each day in quiet
+contemplation or supplication to regain his daily allotment of spells.
+Time spent resting has no effect on whether a cleric can prepare
+spells. A cleric may prepare and cast any spell on the cleric spell
+list, provided that he can cast spells of that level, but he must
+choose which spells to prepare during his daily meditation.
+
+**Deity, Domains, and Domain Spells**: A cleric’s deity
+influences his alignment, what magic he can perform, his values, and
+how others see him. A cleric chooses two [domains](clericDomains.html) from among those
+belonging to his deity. A cleric can select an alignment domain (Chaos,
+Evil, Good, or Law) only if his alignment matches that domain.
+
+If a cleric is not devoted to a particular deity, he still
+selects two domains to represent his spiritual inclinations and
+abilities. The restriction on alignment domains still applies.
+
+Each domain gives the cleric access to a domain spell at each
+spell level he can cast, from 1st on up, as well as a granted power.
+The cleric gets the granted powers of both the domains selected. With
+access to two domain spells at a given spell level, a cleric prepares
+one or the other each day in his domain spell slot. If a domain spell
+is not on the cleric spell list, a cleric can prepare it only in his
+domain spell slot.
+
+**Spontaneous Casting**: A good cleric (or a neutral cleric
+of a good deity) can channel stored spell energy into healing spells
+that the cleric did not prepare ahead of time. The cleric can “lose”
+any prepared spell that is not a domain spell in order to cast any cure
+spell of the same spell level or lower (a cure spell is any spell with
+“cure” in its name).
+
+An evil cleric (or a neutral cleric of an evil deity), can’t
+convert prepared spells to cure spells but can convert them to inflict
+spells (an inflict spell is one with “inflict” in its name).
+
+A cleric who is neither good nor evil and whose deity is
+neither good nor evil can convert spells to either cure spells or
+inflict spells (player’s choice). Once the player makes this choice, it
+cannot be reversed. This choice also determines whether the cleric
+turns or commands undead (see below).
+
+**Chaotic, Evil, Good, and Lawful Spells**: A cleric can’t
+cast spells of an alignment opposed to his own or his deity’s (if he
+has one). Spells associated with particular alignments are indicated by
+the chaos, evil, good, and law descriptors in their spell descriptions.
+
+**Turn or Rebuke Undead (Su)**: Any cleric, regardless of
+alignment, has the power to affect undead creatures by channeling the
+power of his faith through his holy (or unholy) symbol (see Turn or
+Rebuke Undead).
+
+A good cleric (or a neutral cleric who worships a good deity)
+can turn or destroy undead creatures. An evil cleric (or a neutral
+cleric who worships an evil deity) instead rebukes or commands such
+creatures. A neutral cleric of a neutral deity must choose whether his
+turning ability functions as that of a good cleric or an evil cleric.
+Once this choice is made, it cannot be reversed. This decision also
+determines whether the cleric can cast spontaneous cure or inflict
+spells (see above).
+
+A cleric may attempt to [turn undead](specialAttacks.html#turn) a number of times
+per day
+equal to 3 + his Charisma modifier. A cleric with 5 or more ranks in
+Knowledge (religion) gets a +2 bonus on turning checks against undead.
+
+**Bonus Languages**: A cleric’s bonus language options
+include Celestial, Abyssal, and Infernal (the languages of good,
+chaotic evil, and lawful evil outsiders, respectively). These choices
+are in addition to the bonus languages available to the character
+because of his race.
+
+###### Ex-Clerics
+
+A cleric who grossly violates the code of
+conduct required by his god loses all spells and class features, except
+for armor and shield proficiencies and proficiency with simple weapons.
+He cannot thereafter gain levels as a cleric of that god until he
+atones (see the atonement spell description).
+
+## Lore
+
+These devoted servants are the anchors of communities, instruments through which divine will shapes mortal life. Whether they trace their path to a stern lawgiver or a fierce champion of compassion, their strength is drawn from profound conviction. They dedicate hours to silent communion with their patron, gathering the potent energies that allow them to both mend grievous wounds and enforce sacred oaths upon a troubled land.

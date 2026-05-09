@@ -1,0 +1,25 @@
+---
+id: srd.feature.smite-evil
+entity_type: feature
+properties:
+  name: "Smite Evil"
+  category: activated
+  pool:
+    id: srd.pool.smite-evil
+    capacity_formula: "1 + (paladin_level - 1) // 5"
+    period: day
+  activation:
+    cost: { pool_ref: srd.pool.smite-evil, amount: 1 }
+    action: swift
+    scope: one_attack
+    target_constraint:
+      - { target: $target.alignment, value: { includes: evil } }
+    on_activate:
+      - { op: Add, target: char, path: character.combat.attack.bonus, value: { formula: cha_mod }, stack_rule: Untyped, source: smite-evil }
+      - { op: Add, target: char, path: character.combat.damage.bonus, value: { formula: paladin_level }, stack_rule: Untyped, source: smite-evil }
+tags: [type:feature, category:activated, source:phb]
+---
+
+# Smite Evil (Su)
+
+Once per day, a paladin of 1st level or higher may attempt to smite evil with one normal melee attack. She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level. At 5th level, and every five levels thereafter, the paladin may smite evil one additional time per day.

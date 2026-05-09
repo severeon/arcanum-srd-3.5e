@@ -1,0 +1,292 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+# NOTE: This schema uses a `types:` key (not standard JSON Schema `$defs`) to match the
+# pack convention established by mechanic.schema.yaml and rule.schema.yaml. The Rust
+# `jsonschema 0.29` crate resolves `$ref: "#/types/X"` via JSON Pointer, so this works
+# at runtime. Do NOT rename `types:` to `$defs:` — it would break downstream consumers
+# that depend on the convention.
+
+title: Feature Entity Schema
+description: >
+  Schema for feature entities (entity_type: feature). Features are granted
+  to characters by races, classes, feats, and other features. They carry the
+  mechanical payload: passive modifiers, computed views, resource pools,
+  activatable abilities, and choices presented to the player during character
+  creation or level-up.
+
+type: object
+required: [id, entity_type, properties]
+properties:
+  id:
+    type: string
+    description: Unique identifier for the feature (e.g. srd.feature.smite-evil)
+  entity_type:
+    type: string
+    const: "feature"
+  tags:
+    type: array
+    items:
+      type: string
+    description: Arbitrary tags (e.g. type:feature, category:aura, source:phb)
+  extends:
+    type: array
+    items:
+      type: string
+    description: IDs of entities this feature extends
+  properties:
+    type: object
+    required: [name]
+    properties:
+      name:
+        type: string
+        description: Display name of the feature
+      description:
+        type: string
+        description: Human-readable description of the feature
+      category:
+        type: string
+        description: >
+          Broad mechanical category. Common values: passive, computed,
+          granted, activated, choice, feat-grant. Treated as a permissive
+          string — the engine does not enforce a closed enum here.
+      passive_modifiers:
+        type: array
+        description: Operations applied automatically when the feature is active
+        items:
+          $ref: "#/types/operation"
+      computed_views:
+        type: array
+        description: Derived values recalculated whenever their inputs change
+        items:
+          $ref: "#/types/computed_view"
+      pool:
+        description: >
+          Inline resource pool definition. Shorthand used when the pool is
+          exclusively owned by this feature. A separate pool entity may also
+          be authored; this block mirrors the pool entity's properties.
+        type: object
+        required: [id, capacity_formula, period]
+        properties:
+          id:
+            type: string
+            description: ID of the pool entity being referenced or defined
+          capacity_formula:
+            type: string
+            description: >
+              Formula string evaluated at runtime to compute max capacity,
+              e.g. "cha_mod * paladin_level".
+          period:
+            type: string
+            description: >
+              Refresh period. Common values: day, encounter, turn, at-will,
+              scene, short-rest, long-rest. Permissive string.
+          units:
+            type: string
+            description: >
+              Unit label for display, e.g. "hp" for lay-on-hands. Optional.
+      activation:
+        type: object
+        description: >
+          Describes how the feature is manually activated (for activated
+          features). Specifies resource cost, action type, targeting scope,
+          optional targeting constraint, and the operations to apply on use.
+        required: [cost, action]
+        properties:
+          cost:
+            type: object
+            required: [pool_ref, amount]
+            description: Resource cost to activate
+            properties:
+              pool_ref:
+                type: string
+                description: ID of the pool entity to draw from
+              amount:
+                description: Amount to deduct from the pool
+                oneOf:
+                  - type: number
+                  - type: string
+          action:
+            type: string
+            description: >
+              Action type required to activate. Examples: swift, standard,
+              move, full, free, immediate. Permissive string.
+          scope:
+            type: string
+            description: >
+              Targeting scope. Examples: one_attack, one_target, area,
+              self. Permissive string.
+          target_constraint:
+            type: array
+            description: Constraints the target must satisfy for activation
+            items:
+              $ref: "#/types/constraint"
+          on_activate:
+            type: array
+            description: Operations applied when the feature is activated
+            items:
+              $ref: "#/types/operation"
+      choice:
+        description: Choice block presented to the player
+        $ref: "#/types/choice"
+      grants:
+        type: array
+        description: >
+          Direct grants — immunities, senses, and other non-operation
+          benefits. Scaffolded for downstream use; shape is permissive now.
+        items:
+          type: object
+          properties:
+            kind:
+              type: string
+              description: Grant kind, e.g. immunity, sense, language
+            value:
+              description: The thing granted
+            range:
+              description: Numeric range (e.g. sense radius in feet)
+      conditional_modifiers:
+        type: array
+        description: >
+          Modifiers that apply only when a predicate is satisfied.
+          Scaffolded — full shape defined in a future pass.
+        items:
+          type: object
+      aura:
+        type: object
+        description: >
+          Aura definition (e.g. aura-of-good). Scaffolded — full shape
+          defined in a future pass.
+
+types:
+  operation:
+    type: object
+    required: [op, path]
+    properties:
+      op:
+        type: string
+        enum: [Set, Add, Sub, Multiply, Grant, Revoke, Push, Pop, Clear]
+        description: Operation code
+      target:
+        type: string
+        default: char
+        description: Target of the operation
+      path:
+        type: string
+        description: Dot-notation path into the target's state tree
+      value:
+        description: Value to apply (number, string, bool, or {formula:...} object)
+        oneOf:
+          - type: number
+          - type: string
+          - type: boolean
+          - type: object
+      stack_rule:
+        description: Stacking category; null or a named string
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string
+        description: ID of the entity contributing this operation
+      condition:
+        type: object
+        description: Optional predicate gating this operation
+
+  constraint:
+    type: object
+    required: [target, value]
+    properties:
+      target:
+        type: string
+        description: >
+          Path being tested, e.g. "$target.alignment" or
+          "character.abilities.str.score"
+      value:
+        type: object
+        description: >
+          Predicate object with one of: equals, min, max, range,
+          aligned_with, includes, not_includes
+        minProperties: 1
+
+  choice:
+    type: object
+    required: [from, on_select, timing]
+    properties:
+      pick:
+        description: >
+          Number of entities to pick from the pool. Integer is a static count;
+          object-with-formula is a runtime-evaluated count (e.g. {formula: int_mod}).
+        oneOf:
+          - type: integer
+            minimum: 1
+          - type: object
+            required: [formula]
+            properties:
+              formula:
+                type: string
+        default: 1
+      from:
+        type: object
+        required: [entity_type]
+        properties:
+          entity_type:
+            type: string
+          tag_filter:
+            type: object
+            properties:
+              include:
+                type: array
+                items:
+                  type: string
+              exclude:
+                type: array
+                items:
+                  type: string
+          candidate_filter:
+            description: Array of constraint records, or "prereqs_satisfied"
+            oneOf:
+              - type: array
+                items:
+                  type: object
+              - type: string
+                enum: [prereqs_satisfied]
+      on_select:
+        type: array
+        items:
+          $ref: "#/types/operation"
+      timing:
+        type: string
+        description: >
+          When the choice is presented; e.g. at_class_select, at_grant,
+          at_level_up, at_creation.
+      wizard_component:
+        type: string
+        description: >
+          Frontend wizard component identifier. Required for wizard UI integration
+          but may be omitted for choices that have no specific UI step.
+      repeatable:
+        type: boolean
+        default: false
+
+  computed_view:
+    type: object
+    required: [path, formula]
+    properties:
+      path:
+        type: string
+        description: Dot-notation path to the value this computes
+      formula:
+        type: string
+        description: Computation formula
+      inputs:
+        type: array
+        items:
+          type: string
+        description: Input variable names used in the formula
+      stack_rule:
+        oneOf:
+          - type: string
+          - type: "null"
+        description: Stacking category for this computed value
+      source:
+        type: string
+        description: ID of the entity contributing this view

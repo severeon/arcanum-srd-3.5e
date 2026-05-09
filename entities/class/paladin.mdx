@@ -1,0 +1,82 @@
+---
+id: srd.class.paladin
+entity_type: class
+properties:
+  name: "Paladin"
+  source: PHB
+  hd: 10
+  bab: full
+  saves: { fort: good, ref: poor, will: poor }
+  skill_points_per_level: 2
+  proficiencies:
+    weapons: [simple, martial]
+    armor:   [light, medium, heavy]
+    shields: true
+  class_skills: [Concentration, Craft, Diplomacy, Handle Animal, Heal, Knowledge (nobility and royalty), Knowledge (religion), Profession, Ride, Sense Motive]
+  constraints:
+    - { target: character.alignment, value: { equals: lawful_good } }
+  progression:
+    - level: 1
+      operations:
+        - { op: Grant, target: char, path: character.features, value: srd.feature.aura-of-good,         source: paladin-l1 }
+        - { op: Grant, target: char, path: character.features, value: srd.feature.detect-evil,          source: paladin-l1 }
+        - { op: Grant, target: char, path: character.features, value: srd.feature.smite-evil,           source: paladin-l1 }
+        - { op: Grant, target: char, path: character.features, value: srd.feature.paladin-deity-link,   source: paladin-l1 }
+    - level: 2
+      operations:
+        - { op: Grant, target: char, path: character.features, value: srd.feature.divine-grace, source: paladin-l2 }
+        - { op: Grant, target: char, path: character.features, value: srd.feature.lay-on-hands, source: paladin-l2 }
+    - level: 3
+      operations:
+        - { op: Grant, target: char, path: character.features, value: srd.feature.aura-of-courage, source: paladin-l3 }
+        - { op: Grant, target: char, path: character.features, value: srd.feature.divine-health,   source: paladin-l3 }
+    - level: 4
+      operations:
+        - { op: Grant, target: char, path: character.features, value: srd.feature.turn-undead,     source: paladin-l4 }
+    - level: 5
+      operations:
+        - { op: Grant, target: char, path: character.features, value: srd.feature.special-mount,   source: paladin-l5 }
+        # Smite-evil uses-per-day scales via the smite-evil pool's capacity_formula; no separate grant needed.
+    - level: 6
+      operations:
+        - { op: Grant, target: char, path: character.features, value: srd.feature.remove-disease,  source: paladin-l6 }
+    - level: 7
+      operations: []
+    - level: 8
+      operations: []
+    - level: 9
+      operations: []
+    - level: 10
+      operations: []
+    - level: 11
+      operations: []
+    - level: 12
+      operations: []
+    - level: 13
+      operations: []
+    - level: 14
+      operations: []
+    - level: 15
+      operations: []
+    - level: 16
+      operations: []
+    - level: 17
+      operations: []
+    - level: 18
+      operations: []
+    - level: 19
+      operations: []
+    - level: 20
+      operations: []
+  spellcasting:
+    list_ref: srd.spell-list.paladin
+    casting_ability: wis
+    slot_table_ref: srd.reference.paladin-spell-slots
+    starts_at_level: 4
+    preparation_mode: prepared_from_list
+tags: [type:class, source:phb, role:martial, role:divine-caster]
+---
+
+# Paladin
+
+A holy warrior bound by an oath to a Lawful Good deity, blessed with divine grace and the power to smite evil.

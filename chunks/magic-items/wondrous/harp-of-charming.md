@@ -1,0 +1,15 @@
+<!-- source: magic-items-v-wondrous-items.md lines 2324-2335 -->
+<!-- type: magic-item -->
+<!-- volume: wondrous -->
+
+### Harp of Charming
+ This instrument is a golden, intricately carved
+harp. When played, it enables the performer to work one *suggestion* (as
+the spell, Will DC 14 negates) into the music for each 10 minutes of
+playing if he can succeed on a DC 14 Perform (string instruments) check.
+If the check fails, the audience cannot be affected by any further
+performances from the harpist for 24 hours.
+
+Faint enchantment; CL 5th; Craft Wondrous Item, *suggestion;* Price
+7,500 gp;Weight 5 lb.
+

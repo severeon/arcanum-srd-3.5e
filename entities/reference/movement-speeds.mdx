@@ -1,0 +1,188 @@
+---
+id: srd.reference.movement-speeds
+entity_type: reference
+properties:
+  name: Movement Speeds Reference
+  description: Speed reductions by load and terrain modifiers
+  reduced_speeds:
+    20:
+      op: Set
+      path: movement.speed
+      value: 15
+    30:
+      op: Set
+      path: movement.speed
+      value: 20
+    40:
+      op: Set
+      path: movement.speed
+      value: 30
+    50:
+      op: Set
+      path: movement.speed
+      value: 35
+    60:
+      op: Set
+      path: movement.speed
+      value: 40
+    70:
+      op: Set
+      path: movement.speed
+      value: 50
+    80:
+      op: Set
+      path: movement.speed
+      value: 55
+    90:
+      op: Set
+      path: movement.speed
+      value: 60
+    100:
+      op: Set
+      path: movement.speed
+      value: 70
+  terrain_modifiers:
+    difficult_terrain:
+    - op: Multiply
+      path: movement.cost_per_square
+      value: 2
+    obstacle:
+    - op: Multiply
+      path: movement.cost_per_square
+      value: 2
+    poor_visibility:
+    - op: Multiply
+      path: movement.cost_per_square
+      value: 2
+  overland_terrain:
+    desert_sandy:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.5
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.5
+    forest:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.5
+    hills:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.5
+    jungle:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.25
+    moor:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+    mountains:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.5
+    plains:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+    swamp:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.5
+    tundra_frozen:
+      highway:
+        op: Multiply
+        path: movement.overland_rate
+        value: 1
+      road:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+      trackless:
+        op: Multiply
+        path: movement.overland_rate
+        value: 0.75
+  enrichment:
+    tagline: Know your pace, traverse the wilds with measured and sudden strides
+    enriched_at: '2026-04-21T19:45:24Z'
+    enriched_from_hash: sha256:5985a660b317124bd3b061aa12c573582b24a7c33adc744f4cde373c4ecbf380
+tags:
+- source:srd-3.5e
+- type:reference
+- category:movement
+---
+
+
+## Lore
+
+Every journey in these lands demands knowledge of the pace one can maintain, whether traversing sun-baked plains or navigating shadowed wilderness. A swift stride allows the weary traveler to cover great distance ere dusk falls, yet such haste exacts a toll on the spirit. Conversely, a measured gait lends itself to careful observation of strange flora and guarded roads, granting insight where mere speed would grant only transit. Understand your creature's natural rhythm; it dictates how the world unfolds around you.

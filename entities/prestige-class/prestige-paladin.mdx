@@ -1,0 +1,201 @@
+---
+id: srd.prestige-class.prestige-paladin
+entity_type: prestige-class
+properties:
+  weapon_and_armor_proficiency: As thestandard paladin
+  spells_per_day: "A prestige paladin's training focuses on divine spellcasting. At every odd\n      numbered level reached, the prestige paladin gains new spells per day as\n      if he had also gained a level in whatever divine spellcasting class he\n      belonged to before he added the prestige class"
+  detect_evil_sp: As thestandard paladinability of the same name
+  smite_evil_su: As thestandard paladin abilityof the same name
+  turn_undead_su: "For the purpose of determining his ability toturn undead, a prestige\n      paladin's class levels stack with his levels from all his other classes\n      from which he has gained the ability to turn undead. For instance, a\n      4th-level fighter/1st-level cleric/2nd-level prestige paladin would turn\n      undead as a 3rd-level cleric"
+  divine_grace_su: As thestandard paladin abilityof the same name
+  lay_on_hands_su: "As thestandard paladin abilityof the same name, except that the total\n      number of hit points of damage that a prestige paladin can heal per day is\n      equal to his Charisma modifier x (his paladin level + 3). For example, a\n      3rd-level prestige paladin with a Charisma of 16 (+3 modifier) can heal 18\n      points of damage per day"
+  special_mount_sp: "As thestandard paladin abilityof the same name, except treat the\n      prestige paladin's effective level as three higher when calculating the\n      mount's bonus Hit Dice, powers, and so forth"
+  aura_of_courage_su: As thestandard paladin abilityof the same name
+  divine_health_ex: As thestandard paladin abilityof the same name
+  remove_disease_sp: "As thestandard paladin abilityof the same name, except that a prestige\n      paladin gains the ability at 4th level and can use this ability one\n      additional time per week for every four levels gained thereafter (twice at\n      8th and three times at 12th)"
+  code_of_conduct_and_associates: "These restrictions are the same as those described for thestandard\n      paladin class"
+  level_progression:
+  - level: 1st
+    base_attackbonus: '+1'
+    fortsave: '+2'
+    refsave: '+0'
+    willsave: '+0'
+    special: Detect evil,smite evil1/day,turn undead
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 2nd
+    base_attackbonus: '+2'
+    fortsave: '+3'
+    refsave: '+0'
+    willsave: '+0'
+    special: Divine grace,lay on hands,special mount
+    spells_per_day: —
+  - level: 3rd
+    base_attackbonus: '+3'
+    fortsave: '+3'
+    refsave: '+1'
+    willsave: '+1'
+    special: Aura of courage,divine health
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 4th
+    base_attackbonus: '+4'
+    fortsave: '+4'
+    refsave: '+1'
+    willsave: '+1'
+    special: Remove disease1 /week
+    spells_per_day: —
+  - level: 5th
+    base_attackbonus: '+5'
+    fortsave: '+4'
+    refsave: '+1'
+    willsave: '+1'
+    special: Smite evil2/day
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 6th
+    base_attackbonus: '+6'
+    fortsave: '+5'
+    refsave: '+2'
+    willsave: '+2'
+    special: —
+    spells_per_day: —
+  - level: 7th
+    base_attackbonus: '+7'
+    fortsave: '+5'
+    refsave: '+2'
+    willsave: '+2'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 8th
+    base_attackbonus: '+8'
+    fortsave: '+6'
+    refsave: '+2'
+    willsave: '+2'
+    special: Remove disease2/week
+    spells_per_day: —
+  - level: 9th
+    base_attackbonus: '+9'
+    fortsave: '+6'
+    refsave: '+3'
+    willsave: '+3'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 10th
+    base_attackbonus: '+10'
+    fortsave: '+7'
+    refsave: '+3'
+    willsave: '+3'
+    special: Smite evil3/day
+    spells_per_day: —
+  - level: 11th
+    base_attackbonus: '+11'
+    fortsave: '+7'
+    refsave: '+3'
+    willsave: '+3'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 12th
+    base_attackbonus: '+12'
+    fortsave: '+8'
+    refsave: '+4'
+    willsave: '+4'
+    special: Remove disease3/week
+    spells_per_day: —
+  - level: 13th
+    base_attackbonus: '+13'
+    fortsave: '+8'
+    refsave: '+4'
+    willsave: '+4'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 14th
+    base_attackbonus: '+14'
+    fortsave: '+9'
+    refsave: '+4'
+    willsave: '+4'
+    special: —
+    spells_per_day: —
+  - level: 15th
+    base_attackbonus: '+15'
+    fortsave: '+9'
+    refsave: '+5'
+    willsave: '+5'
+    special: Smite evil4 /day
+    spells_per_day: +1 level of existing divine spellcasting class
+  name: Prestige Paladin
+  enrichment:
+    tagline: A sworn champion wielding divine might for a holy cause
+    enriched_at: '2026-04-21T19:17:57Z'
+    enriched_from_hash: sha256:a7df0a3efb8ea767220b8673d793a941bedfdee52c817aa6629c53e5397cfead
+tags:
+- source:srd-3.5e
+- type:prestige-class
+---
+
+##### PRESTIGE PALADIN
+
+Most prestige paladins are [clerics](cleric.html) or [fighter](fighter.html)/[clerics](cleric.html), though rare
+[cleric](cleric.html)/[monks](monk.html) might pursue this path as well.
+
+NPC prestige paladins usually belong to a holy order dedicated to a lawful
+good deity. Some are lone wanderers, dealing out justice while walking the
+earth.
+
+Compared to the [standard paladin](paladin.html), the prestige paladin gives up a small
+amount of combat prowess in exchange for a larger spell list and a higher
+top end of his spellcasting powers. Also, his class features aren't quite
+as powerful as the standard paladin's as a result of his reduced paladin
+class level.
+
+**Hit Die:** d10.
+
+###### Requirements
+
+###### Class Skills
+
+###### Class Features
+
+**Weapon and Armor Proficiency:**As the [standard paladin](paladin.html).
+
+**Spells per Day:** A prestige paladin's training focuses on divine spellcasting. At every odd
+numbered level reached, the prestige paladin gains new spells per day as
+if he had also gained a level in whatever divine spellcasting class he
+belonged to before he added the prestige class.
+
+**Detect Evil (Sp):**As the [standard paladin](paladin.html) ability of the same name.
+
+**Smite Evil (Su):** As the [standard paladin ability](paladin.html#paladin-smite-evil) of the same name.
+
+**Turn Undead (Su):** For the purpose of determining his ability to [turn undead](specialAttacks.html#turn), a prestige
+paladin's class levels stack with his levels from all his other classes
+from which he has gained the ability to turn undead. For instance, a
+4th-level fighter/1st-level cleric/2nd-level prestige paladin would turn
+undead as a 3rd-level cleric.
+
+**Divine Grace (Su):** As the [standard paladin ability](paladin.html#paladin-divine-grace) of the same name.
+
+**Lay on Hands (Su):** As the [standard paladin ability](paladin.html#paladin-lay-on-hands) of the same name, except that the total
+number of hit points of damage that a prestige paladin can heal per day is
+equal to his Charisma modifier x (his paladin level + 3). For example, a
+3rd-level prestige paladin with a Charisma of 16 (+3 modifier) can heal 18
+points of damage per day.
+
+**Special Mount (Sp):** As the [standard paladin ability](paladin.html#paladin-special-mount) of the same name, except treat the
+prestige paladin's effective level as three higher when calculating the
+mount's bonus Hit Dice, powers, and so forth.
+
+**Aura of Courage (Su):** As the [standard paladin ability](paladin.html#aura-of-courage) of the same name.
+
+**Divine Health (Ex):** As the [standard paladin ability](paladin.html#divine-health) of the same name.
+
+**Remove Disease (Sp):** As the [standard paladin ability](paladin.html#paladin-remove-disease) of the same name, except that a prestige
+paladin gains the ability at 4th level and can use this ability one
+additional time per week for every four levels gained thereafter (twice at
+8th and three times at 12th).
+
+**Code of Conduct and Associates:** These restrictions are the same as those described for the [standard
+paladin class](paladin.html).
+
+###### Ex-Paladins:
+
+## Lore
+
+These devoted warriors have walked the grueling path of divine dedication, refining their sacred vows through trials beyond the common soldier. While they may seek less brutal combat than their brethren, their connection to the higher powers is profound; their prayers carry deeper weight and they wield holy words with greater precision. To stand beside one such champion is to feel the very air purified by unwavering light, a beacon against the creeping shadows of wickedness.

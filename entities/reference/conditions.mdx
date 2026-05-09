@@ -1,0 +1,726 @@
+---
+id: srd.reference.conditions
+entity_type: reference
+properties:
+  name: Conditions Reference
+  description: Quick-lookup table of all D&D 3.5e conditions and their mechanical effects
+  data:
+    ability-damaged:
+      entity: srd.condition.ability-damaged
+      category: physical
+      modifiers:
+      - op: Grant
+        path: ability_damaged
+        value: 'true'
+        stack_rule: LowestWins
+      auto_fail:
+      - strength_zero
+      - dexterity_zero
+      - constitution_zero
+      - intelligence_zero
+      - wisdom_zero
+      - charisma_zero
+    ability-drained:
+      entity: srd.condition.ability-drained
+      category: physical
+      modifiers:
+      - op: Add
+        path: abilities.strength.score
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: abilities.dexterity.score
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: abilities.constitution.score
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: abilities.intelligence.score
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: abilities.wisdom.score
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: abilities.charisma.score
+        value: -1
+        stack_rule: Additive
+      revokes:
+      - run
+      action_restriction: none
+      auto_fail:
+      - strength_zero
+      - dexterity_zero
+      - constitution_zero
+      - intelligence_zero
+      - wisdom_zero
+      - charisma_zero
+      drop_held_items: true
+    blinded:
+      entity: srd.condition.blinded
+      category: sensory
+      modifiers:
+      - op: Add
+        path: combat.ac
+        value: -2
+        stack_rule: Additive
+      - op: Revoke
+        path: combat.ac.dex_bonus
+        value: null
+        stack_rule: null
+      - op: Multiply
+        path: movement.speed
+        value: 0.5
+        stack_rule: LowestWins
+      - op: Add
+        path: skills.*.search.check
+        value: -4
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.dex_based.check
+        value: -4
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.str_based.check
+        value: -4
+        stack_rule: Additive
+      - op: Set
+        path: combat.miss_chance_from_attackers
+        value: 50
+        stack_rule: HighestWins
+      auto_fail:
+      - reading
+      - spot
+    blown-away:
+      entity: srd.condition.blown-away
+      category: movement
+      modifiers: []
+    checked:
+      entity: srd.condition.checked
+      category: movement
+      modifiers:
+      - op: Grant
+        path: combat.checked
+        value: ''
+        stack_rule: LowestWins
+    confused:
+      entity: srd.condition.confused
+      category: mental
+      modifiers: []
+      auto_fail:
+      - Attackers are not at any special advantage when attacking a confused character.
+    cowering:
+      entity: srd.condition.cowering
+      category: fear
+      modifiers:
+      - op: Add
+        path: combat.ac
+        value: -2
+        stack_rule: Additive
+      - op: Revoke
+        path: combat.ac.dex_bonus
+        value: null
+        stack_rule: null
+      - op: Set
+        path: action_restriction
+        value: none
+        stack_rule: null
+      revokes:
+      - run
+      action_restriction: none
+    dazed:
+      entity: srd.condition.dazed
+      category: mental
+      modifiers:
+      - op: Set
+        path: action_restriction
+        value: none
+        stack_rule: null
+      action_restriction: none
+      severity_chain:
+        worse: null
+        milder: null
+        recovery: null
+    dazzled:
+      entity: srd.condition.dazzled
+      category: sensory
+      modifiers:
+      - op: Add
+        path: combat.attack_roll
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: skills.search.check
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: skills.spot.check
+        value: -1
+        stack_rule: Additive
+      auto_fail:
+      - combat.attack_roll
+      - skills.search.check
+      - skills.spot.check
+    dead:
+      entity: srd.condition.dead
+      category: death
+      modifiers:
+      - op: Set
+        path: abilities.constitution.score
+        value: 0
+        stack_rule: LowestWins
+      action_restriction: none
+      severity_chain:
+        worse: null
+        milder: dying
+        recovery: raise dead or similar magic
+    deafened:
+      entity: srd.condition.deafened
+      category: sensory
+      modifiers:
+      - op: Add
+        path: saving_throw.will
+        value: -4
+        stack_rule: Additive
+      - op: Set
+        path: skills.listen.check
+        value: 0
+        stack_rule: Additive
+      - op: Grant
+        path: spell_failure_chance_verbal
+        value: 20
+        stack_rule: Additive
+      action_restriction: none
+      auto_fail:
+      - Listen checks
+    disabled:
+      entity: srd.condition.disabled
+      category: death
+      modifiers:
+      - op: Set
+        path: action_restriction
+        value: single_move_or_standard
+        stack_rule: LowestWins
+      - op: Multiply
+        path: movement.speed
+        value: 0.5
+        stack_rule: LowestWins
+      severity_chain:
+        worse: dying
+        milder: null
+        recovery: null
+    dying:
+      entity: srd.condition.dying
+      category: death
+      modifiers:
+      - op: Set
+        path: combat.ac
+        value: -1
+        stack_rule: Additive
+      - op: Grant
+        path: action_restriction
+        value: none
+        stack_rule: null
+      revokes:
+      - run
+      - charge
+      action_restriction: none
+      drop_held_items: true
+      severity_chain:
+        worse: dead
+        milder: disabled
+        recovery: null
+    energy-drained:
+      entity: srd.condition.energy-drained
+      category: physical
+      modifiers:
+      - op: Add
+        path: combat.attack_roll
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: saving_throw.all
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.check
+        value: -1
+        stack_rule: Additive
+      - op: Add
+        path: abilities.*.check
+        value: -1
+        stack_rule: Additive
+      auto_fail:
+      - death
+    entangled:
+      entity: srd.condition.entangled
+      category: movement
+      modifiers:
+      - op: Multiply
+        path: movement.speed
+        value: 0.5
+        stack_rule: LowestWins
+      - op: Revoke
+        path: movement.run
+        value: null
+        stack_rule: null
+      - op: Revoke
+        path: combat.charge
+        value: null
+        stack_rule: null
+      - op: Add
+        path: combat.attack_roll
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: abilities.dexterity.score
+        value: -4
+        stack_rule: Additive
+      auto_fail:
+      - Concentration check for spellcasting (DC 15 + Spell Level)
+    exhausted:
+      entity: srd.condition.exhausted
+      category: physical
+      modifiers:
+      - op: Multiply
+        path: movement.speed
+        value: 0.5
+        stack_rule: LowestWins
+      - op: Add
+        path: abilities.strength.score
+        value: -6
+        stack_rule: Additive
+      - op: Add
+        path: abilities.dexterity.score
+        value: -6
+        stack_rule: Additive
+      action_restriction: none
+      severity_chain:
+        worse: null
+        milder: fatigued
+        recovery: 1 hour rest → fatigued
+    fascinated:
+      entity: srd.condition.fascinated
+      category: mental
+      modifiers:
+      - op: Add
+        path: skills.*.dex_based.check
+        value: -4
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.str_based.check
+        value: -4
+        stack_rule: Additive
+    fatigued:
+      entity: srd.condition.fatigued
+      category: physical
+      modifiers:
+      - op: Revoke
+        path: movement.run
+        value: null
+        stack_rule: null
+      - op: Revoke
+        path: combat.charge
+        value: null
+        stack_rule: null
+      - op: Add
+        path: abilities.strength.score
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: abilities.dexterity.score
+        value: -2
+        stack_rule: Additive
+      action_restriction: none
+      auto_fail:
+      - exhausted
+      severity_chain:
+        worse: exhausted
+        milder: null
+        recovery: 8 hours rest
+    flat-footed:
+      entity: srd.condition.flat-footed
+      category: physical
+      modifiers:
+      - op: Revoke
+        path: combat.ac.dex_bonus
+        value: null
+        stack_rule: null
+      - op: Grant
+        path: flat_footed
+        value: true
+        stack_rule: null
+      action_restriction: none
+      auto_fail:
+      - combat.opportunity_attacks
+    frightened:
+      entity: srd.condition.frightened
+      category: fear
+      modifiers:
+      - op: Add
+        path: combat.attack_roll
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: saving_throw.all
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.check
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: abilities.*.check
+        value: -2
+        stack_rule: Additive
+      auto_fail:
+      - combat.attack_roll
+      - saving_throw.all
+      - skills.*.check
+      - abilities.*.check
+      severity_chain:
+        worse: panicked
+        milder: shaken
+        recovery: null
+    grappling:
+      entity: srd.condition.grappling
+      category: movement
+      modifiers:
+      - op: Revoke
+        path: combat.charge
+        value: null
+        stack_rule: null
+      - op: Revoke
+        path: movement.run
+        value: null
+        stack_rule: null
+      - op: Add
+        path: combat.ac.dex_bonus
+        value: -2
+        stack_rule: Additive
+      revokes:
+      - vision
+    helpless:
+      entity: srd.condition.helpless
+      category: death
+      modifiers:
+      - op: Set
+        path: abilities.dexterity.score
+        value: 0
+        stack_rule: LowestWins
+      - op: Add
+        path: combat.ac
+        value: -4
+        stack_rule: Additive
+      action_restriction: none
+      auto_fail:
+      - Melee attacks against a helpless target get a +4 bonus (equivalent to attacking a prone target).
+      - Ranged attacks gets no special bonus against helpless targets.
+      - Rogues can sneak attack helpless targets.
+    incorporeal:
+      entity: srd.condition.incorporeal
+      category: magical
+      modifiers:
+      - op: Grant
+        path: combat.immune_nonmagical_attack
+        value: true
+        stack_rule: Additive
+      action_restriction: none
+      auto_fail:
+      - None
+    invisible:
+      entity: srd.condition.invisible
+      category: sensory
+      modifiers:
+      - op: Add
+        path: combat.attack_bonus
+        value: 2
+        stack_rule: Additive
+      - op: Revoke
+        path: combat.ac.dex_bonus
+        value: null
+        stack_rule: Additive
+      action_restriction: none
+    knocked-down:
+      entity: srd.condition.knocked-down
+      category: movement
+      modifiers:
+      - op: Grant
+        path: prone
+        value: true
+        stack_rule: LowestWins
+      auto_fail:
+      - flying
+    nauseated:
+      entity: srd.condition.nauseated
+      category: physical
+      modifiers:
+      - op: Revoke
+        path: combat.attack
+        value: null
+        stack_rule: null
+      - op: Revoke
+        path: spellcasting.cast
+        value: null
+        stack_rule: null
+      - op: Revoke
+        path: spellcasting.concentrate
+        value: null
+        stack_rule: null
+      - op: Set
+        path: action_restriction
+        value: single_move_action
+        stack_rule: null
+      action_restriction: single_move_or_standard
+      severity_chain:
+        worse: null
+        milder: sickened
+        recovery: null
+    panicked:
+      entity: srd.condition.panicked
+      category: fear
+      modifiers:
+      - op: Add
+        path: saving_throw.all
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.str_based.check
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.dex_based.check
+        value: -2
+        stack_rule: Additive
+      - op: Set
+        path: action_restriction
+        value: fleeing
+        stack_rule: LowestWins
+      revokes:
+      - run
+      action_restriction: none
+      drop_held_items: true
+      severity_chain:
+        worse: null
+        milder: frightened
+        recovery: null
+    paralyzed:
+      entity: srd.condition.paralyzed
+      category: movement
+      modifiers:
+      - op: Set
+        path: abilities.dexterity.score
+        value: 0
+        stack_rule: LowestWins
+      - op: Set
+        path: abilities.strength.score
+        value: 0
+        stack_rule: LowestWins
+      - op: Revoke
+        path: movement.speed
+        value: null
+        stack_rule: null
+      - op: Revoke
+        path: combat.charge
+        value: null
+        stack_rule: null
+      - op: Revoke
+        path: movement.run
+        value: null
+        stack_rule: null
+      - op: Set
+        path: action_restriction
+        value: mental_only
+        stack_rule: null
+      revokes:
+      - run
+      - charge
+      action_restriction: none
+    petrified:
+      entity: srd.condition.petrified
+      category: magical
+      modifiers:
+      - op: Set
+        path: action_restriction
+        value: none
+        stack_rule: LowestWins
+      action_restriction: none
+    pinned:
+      entity: srd.condition.pinned
+      category: movement
+      modifiers:
+      - op: Grant
+        path: combat.grappled
+        value: true
+        stack_rule: Additive
+      - op: Grant
+        path: movement.pinned
+        value: true
+        stack_rule: Additive
+      auto_fail:
+      - grapple
+    prone:
+      entity: srd.condition.prone
+      category: movement
+      modifiers:
+      - op: Add
+        path: combat.attack_roll.melee
+        value: -4
+        stack_rule: Additive
+      - op: Revoke
+        path: abilities.ranged_weapon_use
+        value: all
+        stack_rule: null
+      - op: Set
+        path: combat.ac.vs_ranged
+        value: 4
+        stack_rule: Additive
+      - op: Add
+        path: combat.ac.melee
+        value: -4
+        stack_rule: Additive
+      auto_fail:
+      - cannot use a ranged weapon (except for a crossbow)
+    shaken:
+      entity: srd.condition.shaken
+      category: fear
+      modifiers:
+      - op: Add
+        path: combat.attack_roll
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: saving_throw.all
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: skills.*.check
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: abilities.*.score
+        value: -2
+        stack_rule: Additive
+      action_restriction: none
+      severity_chain:
+        worse: frightened
+        milder: null
+        recovery: null
+    sickened:
+      entity: srd.condition.sickened
+      category: physical
+      modifiers:
+      - op: Add
+        path: combat.ac
+        value: -2
+        stack_rule: Additive
+      - op: Add
+        path: saving_throw.all
+        value: -2
+        stack_rule: Additive
+      auto_fail:
+      - combat.attack_roll
+      - skills.*.check
+      - abilities.*.check
+      severity_chain:
+        worse: nauseated
+        milder: null
+        recovery: null
+    stable:
+      entity: srd.condition.stable
+      category: death
+      modifiers:
+      - op: Set
+        path: combat.dying
+        value: false
+        stack_rule: Additive
+      - op: Grant
+        path: death.stable
+        value: true
+        stack_rule: Additive
+      action_restriction: none
+      auto_fail:
+      - 10% chance each hour of becoming conscious and disabled
+    staggered:
+      entity: srd.condition.staggered
+      category: movement
+      modifiers:
+      - op: Set
+        path: action_restriction
+        value: limited_actions
+        stack_rule: LowestWins
+      action_restriction: limited
+      severity_chain:
+        worse: null
+        milder: null
+        recovery: null
+    stunned:
+      entity: srd.condition.stunned
+      category: mental
+      modifiers:
+      - op: Set
+        path: action_restriction
+        value: none
+        stack_rule: null
+      - op: Add
+        path: combat.ac
+        value: -2
+        stack_rule: Additive
+      - op: Revoke
+        path: combat.ac.dex_bonus
+        value: null
+        stack_rule: null
+      revokes:
+      - held_items
+      action_restriction: none
+      drop_held_items: true
+      severity_chain:
+        worse: null
+        milder: dazed
+        recovery: null
+    turned:
+      entity: srd.condition.turned
+      category: fear
+      modifiers:
+      - op: Grant
+        path: state.turned
+        value: 'true'
+        stack_rule: LowestWins
+      - op: Add
+        path: saving_throw.will
+        value: -5
+        stack_rule: Additive
+      action_restriction: none
+      auto_fail:
+      - combat.charge
+    unconscious:
+      entity: srd.condition.unconscious
+      category: death
+      modifiers:
+      - op: Set
+        path: action_restriction
+        value: none
+        stack_rule: null
+      action_restriction: none
+      drop_held_items: true
+      severity_chain:
+        worse: dying
+        milder: null
+        recovery: healing
+  enrichment:
+    tagline: The woes that mar the flesh and weaken mortal will
+    enriched_at: '2026-04-21T18:14:16Z'
+    enriched_from_hash: sha256:fd8aefc1da3adf8aedb7affbc64c720b0393b96dbdc0c1ecea19f97b0970e45f
+tags:
+- source:srd-3.5e
+- type:reference
+- category:conditions
+---
+
+
+## Lore
+
+The sudden chill of a necrotic plague can wither the vigour from a traveler's limbs, leaving them listless and unable to draw strength from their own being. Worse still is the psychic assault of profound despair, a mental darkness that clings to the soul and makes even simple tasks seem insurmountable. A creeping madness can twist perception, rendering familiar landscapes terrifying and the simplest word an unbearable burden to utter. Such afflictions are grim reminders of the fragile boundary between mortal endurance and the chaos that lurks just beyond it.

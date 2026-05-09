@@ -1,0 +1,23 @@
+---
+id: srd.feature.fighter-bonus-feat
+entity_type: feature
+properties:
+  name: "Fighter Bonus Feat"
+  category: granted
+  choice:
+    pick: 1
+    from:
+      entity_type: feat
+      tag_filter: { include: ["fighter-bonus"] }
+      candidate_filter: prereqs_satisfied
+    on_select:
+      - { op: Grant, target: char, path: character.feats, value: $selected, source: fighter-bonus-feat }
+    timing: at_grant
+    wizard_component: feat-picker
+    repeatable: true
+tags: [type:feature, category:feat-grant]
+---
+
+# Bonus Feat
+
+At 1st level, and every even level thereafter (2nd, 4th, 6th, …, 20th), a fighter gains a bonus feat in addition to those gained from normal advancement. These bonus feats must be drawn from the fighter-bonus-feat list.

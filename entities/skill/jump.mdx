@@ -1,0 +1,196 @@
+---
+id: srd.skill.jump
+entity_type: skill
+properties:
+  synergy: 'If you have 5 or more ranks inTumble, you get a
+
+    +2 bonus on Jump checks'
+  ability: str
+  name: Jump
+  key_ability: str
+  trained_only: false
+  armor_check_penalty: true
+  description: The DC and the distance you can cover vary according to the type of jump you are attempting.
+  check: "The DC and the distance you can cover vary according to the\ntype of jump you are attempting (see below).\n\nYour Jump check is modified by your speed. If your speed is 30 feet then\nno modifier based on speed applies to the check. If your speed is less\nthan 30 feet, you take a --6 penalty for every 10 feet of speed less\nthan 30 feet. If your speed is greater than 30 feet, you gain a +4 bonus\nfor every 10 feet beyond 30 feet.\n\nAll Jump DCs given here assume that you get a running start, which\nrequires that you move at least 20 feet in a straight line before\nattempting the jump. If you do not get a running start, the DC for the\njump is doubled.\n\nDistance moved by jumping is counted against your normal maximum\nmovement in a round.\n\nIf you have ranks in Jump and you succeed on a Jump check, you land on\nyour feet (when appropriate). If you attempt a Jump check untrained, you\nland prone unless you beat the DC by 5 or more.\n\n*Long Jump:* A long jump is a horizontal jump,\
+    \ made across a gap like a\nchasm or stream. At the midpoint of the jump, you attain a vertical\nheight equal to one-quarter of the horizontal distance. The DC for the\njump is equal to the distance jumped (in feet).\n\nIf your check succeeds, you land on your feet at the far end. If you\nfail the check by less than 5, you don't clear the distance, but you can\nmake a DC 15 Reflex save to grab the far edge of the gap. You end your\nmovement grasping the far edge. If that leaves you dangling over a chasm\nor gap, getting up requires a move action and a DC 15 Climb check.\n\n  ----------------------------------------------------------------------------- ------------\n  Long Jump Distance                                                            Jump DC^1^\n  5 feet                                                                        5\n  10 feet                                                                       10\n  15 feet                                                       \
+    \                15\n  20 feet                                                                       20\n  25 feet                                                                       25\n  30 feet                                                                       30\n  1 Requires a 20-foot running start. Without a running start, double the DC.   \n  ----------------------------------------------------------------------------- ------------\n\n*High Jump:* A high jump is a vertical leap made to reach a ledge high\nabove or to grasp something overhead. The DC is equal to 4 times the\ndistance to be cleared.\n\nIf you jumped up to grab something, a successful check indicates that\nyou reached the desired height. If you wish to pull yourself up, you can\ndo so with a move action and a DC 15 Climb check. If you fail the Jump\ncheck, you do not reach the height, and you land on your feet in the\nsame spot from which you jumped. As with a long jump, the DC is doubled\nif you do not get\
+    \ a running start of at least 20 feet.\n\n  ----------------------------------------------------------------------------- ------------\n  High Jump Distance^1^\n  1 foot                                                                        4\n  2 feet                                                                        8\n  3 feet                                                                        12\n  4 feet                                                                        16\n  5 feet                                                                        20\n  6 feet                                                                        24\n  7 feet                                                                        28\n  8 feet                                                                        32\n  1 Not including vertical reach; see below.                                    \n  2 Requires a 20-foot running start. Without a running start, double the DC.   \n  -----------------------------------------------------------------------------\
+    \ ------------\n\nObviously, the difficulty of reaching a given height varies according to\nthe size of the character or creature. The maximum vertical reach\n(height the creature can reach without jumping) for an average creature\nof a given size is shown on the table below. (As a Medium creature, a\ntypical human can reach 8 feet without jumping.)\n\nQuadrupedal creatures don't have the same vertical reach as a bipedal\ncreature; treat them as being one size category smaller.\n\n  --------------- ----------------\n  Creature Size   Vertical Reach\n  Colossal        128 ft.\n  Gargantuan      64 ft.\n  Huge            32 ft.\n  Large           16 ft.\n  Medium          8 ft.\n  Small           4 ft.\n  Tiny            2 ft.\n  Diminutive      1 ft.\n  Fine            1/2 ft.\n  --------------- ----------------\n\n*Hop Up:* You can jump up onto an object as tall as your waist, such as\na table or small boulder, with a DC 10 Jump check. Doing so counts as 10\nfeet of movement, so if your\
+    \ speed is 30 feet, you could move 20 feet,\nthen hop up onto a counter. You do not need to get a running start to\nhop up, so the DC is not doubled if you do not get a running start.\n\n*Jumping Down:* If you intentionally jump from a height, you take less\ndamage than you would if you just fell. The DC to jump down from a\nheight is 15. You do not have to get a running start to jump down, so\nthe DC is not doubled if you do not get a running start.\n\nIf you succeed on the check, you take falling damage as if you had\ndropped 10 fewer feet than you actually did."
+  action: 'None. A Jump check is included in your movement, so it is
+
+    part of a move action. If you run out of movement mid-jump, your next
+
+    action (either on this turn or, if necessary, on your next turn) must be
+
+    a move action to complete the jump.'
+  special: 'Effects that increase your movement also increase your
+
+    jumping distance, since your check is modified by your speed.
+
+
+    If you have the Run feat, you get a +4 bonus on Jump checks for any
+
+    jumps made after a running start.
+
+
+    A halfling has a +2 racial bonus on Jump checks because halflings are
+
+    agile and athletic.
+
+
+    If you have the Acrobatic feat, you get a +2 bonus on Jump checks.'
+  synergies:
+  - 'Tumble: +2 with 5+ ranks'
+  - 'Jump: +2 with 5+ ranks'
+  meta: Str; Armor Check Penalty)
+  enrichment:
+    tagline: Harnessing momentum lets you leap over chasms or scale towering ledges
+    enriched_at: '2026-04-21T19:07:51Z'
+    enriched_from_hash: sha256:fc124fe1d9f3fabe7d75c0d14f369afbea135ba42c1770bb4a966b54c1e31aec
+tags:
+- source:phb
+- category:skill
+- ability:str
+- armor_check_penalty
+- source:srd-3.5e
+- type:skill
+---
+
+## Jump [(Str; Armor Check Penalty)]
+
+**Key Ability:** Str | **Trained Only:** No
+
+### Check
+The DC and the distance you can cover vary according to the
+type of jump you are attempting (see below).
+
+Your Jump check is modified by your speed. If your speed is 30 feet then
+no modifier based on speed applies to the check. If your speed is less
+than 30 feet, you take a --6 penalty for every 10 feet of speed less
+than 30 feet. If your speed is greater than 30 feet, you gain a +4 bonus
+for every 10 feet beyond 30 feet.
+
+All Jump DCs given here assume that you get a running start, which
+requires that you move at least 20 feet in a straight line before
+attempting the jump. If you do not get a running start, the DC for the
+jump is doubled.
+
+Distance moved by jumping is counted against your normal maximum
+movement in a round.
+
+If you have ranks in Jump and you succeed on a Jump check, you land on
+your feet (when appropriate). If you attempt a Jump check untrained, you
+land prone unless you beat the DC by 5 or more.
+
+*Long Jump:* A long jump is a horizontal jump, made across a gap like a
+chasm or stream. At the midpoint of the jump, you attain a vertical
+height equal to one-quarter of the horizontal distance. The DC for the
+jump is equal to the distance jumped (in feet).
+
+If your check succeeds, you land on your feet at the far end. If you
+fail the check by less than 5, you don't clear the distance, but you can
+make a DC 15 Reflex save to grab the far edge of the gap. You end your
+movement grasping the far edge. If that leaves you dangling over a chasm
+or gap, getting up requires a move action and a DC 15 Climb check.
+
+  ----------------------------------------------------------------------------- ------------
+  Long Jump Distance                                                            Jump DC^1^
+  5 feet                                                                        5
+  10 feet                                                                       10
+  15 feet                                                                       15
+  20 feet                                                                       20
+  25 feet                                                                       25
+  30 feet                                                                       30
+  1 Requires a 20-foot running start. Without a running start, double the DC.   
+  ----------------------------------------------------------------------------- ------------
+
+*High Jump:* A high jump is a vertical leap made to reach a ledge high
+above or to grasp something overhead. The DC is equal to 4 times the
+distance to be cleared.
+
+If you jumped up to grab something, a successful check indicates that
+you reached the desired height. If you wish to pull yourself up, you can
+do so with a move action and a DC 15 Climb check. If you fail the Jump
+check, you do not reach the height, and you land on your feet in the
+same spot from which you jumped. As with a long jump, the DC is doubled
+if you do not get a running start of at least 20 feet.
+
+  ----------------------------------------------------------------------------- ------------
+  High Jump Distance^1^
+  1 foot                                                                        4
+  2 feet                                                                        8
+  3 feet                                                                        12
+  4 feet                                                                        16
+  5 feet                                                                        20
+  6 feet                                                                        24
+  7 feet                                                                        28
+  8 feet                                                                        32
+  1 Not including vertical reach; see below.                                    
+  2 Requires a 20-foot running start. Without a running start, double the DC.   
+  ----------------------------------------------------------------------------- ------------
+
+Obviously, the difficulty of reaching a given height varies according to
+the size of the character or creature. The maximum vertical reach
+(height the creature can reach without jumping) for an average creature
+of a given size is shown on the table below. (As a Medium creature, a
+typical human can reach 8 feet without jumping.)
+
+Quadrupedal creatures don't have the same vertical reach as a bipedal
+creature; treat them as being one size category smaller.
+
+  --------------- ----------------
+  Creature Size   Vertical Reach
+  Colossal        128 ft.
+  Gargantuan      64 ft.
+  Huge            32 ft.
+  Large           16 ft.
+  Medium          8 ft.
+  Small           4 ft.
+  Tiny            2 ft.
+  Diminutive      1 ft.
+  Fine            1/2 ft.
+  --------------- ----------------
+
+*Hop Up:* You can jump up onto an object as tall as your waist, such as
+a table or small boulder, with a DC 10 Jump check. Doing so counts as 10
+feet of movement, so if your speed is 30 feet, you could move 20 feet,
+then hop up onto a counter. You do not need to get a running start to
+hop up, so the DC is not doubled if you do not get a running start.
+
+*Jumping Down:* If you intentionally jump from a height, you take less
+damage than you would if you just fell. The DC to jump down from a
+height is 15. You do not have to get a running start to jump down, so
+the DC is not doubled if you do not get a running start.
+
+If you succeed on the check, you take falling damage as if you had
+dropped 10 fewer feet than you actually did.
+
+### Action
+None. A Jump check is included in your movement, so it is
+part of a move action. If you run out of movement mid-jump, your next
+action (either on this turn or, if necessary, on your next turn) must be
+a move action to complete the jump.
+
+### Special
+Effects that increase your movement also increase your
+jumping distance, since your check is modified by your speed.
+
+If you have the Run feat, you get a +4 bonus on Jump checks for any
+jumps made after a running start.
+
+A halfling has a +2 racial bonus on Jump checks because halflings are
+agile and athletic.
+
+If you have the Acrobatic feat, you get a +2 bonus on Jump checks.
+
+### Synergy
+If you have 5 or more ranks in Tumble, you get a +2 bonus
+on Jump checks.
+
+If you have 5 or more ranks in Jump, you get a +2 bonus on Tumble
+checks.
+
+## Lore
+
+The wisdom of the mountain guides teaches that even the stoutest frame can defy gravity with proper leverage. To clear a gulch or scale a crumbling parapet, one must first gather the strength of a dedicated sprint. A true exertion over open space demands that you build momentum, channeling your power into the upward or onward thrust until the solid earth yields to your will.

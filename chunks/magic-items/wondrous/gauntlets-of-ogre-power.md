@@ -1,0 +1,14 @@
+<!-- source: magic-items-v-wondrous-items.md lines 2099-2109 -->
+<!-- type: magic-item -->
+<!-- volume: wondrous -->
+
+### Gauntlets of Ogre Power
+ These gauntlets are made of tough leather
+with iron studs running across the back of the hands and fingers. They
+grant the wearer great strength, adding a +2 enhancement bonus to his
+Strength score. Both gauntlets must be worn for the magic to be
+effective.
+
+Faint transmutation; CL 6th; Craft Wondrous Item, *bull's strength;*
+Price 4,000 gp;Weight 4 lb.
+

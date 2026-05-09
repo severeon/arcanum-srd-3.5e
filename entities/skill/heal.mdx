@@ -1,0 +1,114 @@
+---
+id: srd.skill.heal
+entity_type: skill
+properties:
+  ability: wis
+  name: Heal
+  key_ability: wis
+  trained_only: false
+  armor_check_penalty: false
+  description: A skill used to treat wounds, diseases, and poisons.
+  check: "The DC and effect depend on the task you attempt.\n\n  ------------------------------------------------------------- -------------------\n  Task Heal                                                     DC\n  First aid                                                     15\n  Long-term care                                                15\n  Treat wound from caltrop, *spike growth,* or *spike stones*   15\n  Treat poison                                                  Poison's save DC\n  Treat disease                                                 Disease's save DC\n  ------------------------------------------------------------- -------------------\n\n*First Aid:* You usually use first aid to save a dying character. If a\ncharacter has negative hit points and is losing hit points (at the rate\nof 1 per round, 1 per hour, or 1 per day), you can make him or her\nstable. A stable character regains no hit points but stops losing them.\n\n*Long-Term Care:* Providing long-term care\
+    \ means treating a wounded\nperson for a day or more. If your Heal check is successful, the patient\nrecovers hit points or ability score points (lost to ability damage) at\ntwice the normal rate: 2 hit points per level for a full 8 hours of rest\nin a day, or 4 hit points per level for each full day of complete rest;\n2 ability score points for a full 8 hours of rest in a day, or 4 ability\nscore points for each full day of complete rest.\n\nYou can tend as many as six patients at a time. You need a few items and\nsupplies (bandages, salves, and so on) that are easy to come by in\nsettled lands. Giving long-term care counts as light activity for the\nhealer. You cannot give long-term care to yourself.\n\n*Treat Wound from Caltrop, Spike Growth, or Spike Stones:* A creature\nwounded by stepping on a caltrop moves at one-half normal speed. A\nsuccessful Heal check removes this movement penalty.\n\nA creature wounded by a *spike growth* or *spike stones* spell must\nsucceed on a Reflex\
+    \ save or take injuries that reduce his speed by\none-third. Another character can remove this penalty by taking 10\nminutes to dress the victim's injuries and succeeding on a Heal check\nagainst the spell's save DC.\n\n*Treat Poison:* To treat poison means to tend a single character who has\nbeen poisoned and who is going to take more damage from the poison (or\nsuffer some other effect). Every time the poisoned character makes a\nsaving throw against the poison, you make a Heal check. The poisoned\ncharacter uses your check result or his or her saving throw, whichever\nis higher.\n\n*Treat Disease:* To treat a disease means to tend a single diseased\ncharacter. Every time he or she makes a saving throw against disease\neffects, you make a Heal check. The diseased character uses your check\nresult or his or her saving throw, whichever is higher."
+  action: 'Providing first aid, treating a wound, or treating poison is
+
+    a standard action. Treating a disease or tending a creature wounded by a
+
+    *spike growth* or *spike stones* spell takes 10 minutes of work.
+
+    Providing long-term care requires 8 hours of light activity.'
+  try_again: 'Varies. Generally speaking, you can''t try a Heal check
+
+    again without proof of the original check''s failure. You can always
+
+    retry a check to provide first aid, assuming the target of the previous
+
+    attempt is still alive.'
+  special: 'A character with the Self-Sufficient feat gets a +2 bonus
+
+    on Heal checks.
+
+
+    A healer''s kit gives you a +2 circumstance bonus on Heal checks.'
+  synergies: []
+  meta: Wis)
+  enrichment:
+    tagline: Mending broken flesh and easing the ravages of sickness with steady hands
+    enriched_at: '2026-04-21T19:32:53Z'
+    enriched_from_hash: sha256:b93f645ac823f5c01b01bdae060262dc438c458c00b7ce97845d4589f80908bc
+tags:
+- source:phb
+- category:skill
+- ability:wis
+- source:srd-3.5e
+- type:skill
+---
+
+##### HEAL (WIS)
+
+**Check**: The DC and effect depend on the
+task you attempt.
+
+*First Aid*: You usually use first aid to save a [dying](abilitiesAndConditions.html#dying) character. If a character
+has negative hit points and is losing hit points (at the rate of 1 per
+round, 1 per hour, or 1 per day), you can make him or her [stable](abilitiesAndConditions.html#stable). A stable character
+regains no hit points but stops losing them.
+
+*Long-Term Care*: Providing long-term care means treating
+a wounded person for a day or more. If your Heal check is successful,
+the patient recovers hit points or ability score points (lost to [ability damage](abilitiesAndConditions.html#ability-damaged)) at twice the
+normal rate: 2 hit points per level for a full 8 hours of rest in a
+day, or 4 hit points per level for each full day of complete rest; 2
+ability score points for a full 8 hours of rest in a day, or 4 ability
+score points for each full day of complete rest. You can tend as many
+as six patients at a time. You need a few items and supplies (bandages,
+salves, and so on) that are easy to come by in settled lands. Giving
+long-term care counts as light activity for the healer. You cannot give
+long-term care to yourself.
+
+*Treat Wound from Caltrop, Spike Growth, or Spike Stones*:
+A creature wounded by stepping on a caltrop moves at one-half normal
+speed. A successful Heal check removes this movement penalty.
+
+A creature wounded by a spike growth or spike stones spell
+must succeed on a Reflex save or take injuries that reduce his speed by
+one-third. Another character can remove this penalty by taking 10
+minutes to dress the victim’s injuries and succeeding on a Heal
+check
+against the spell’s save DC.
+
+*Treat Poison*: To treat poison means to tend a single
+character who has been poisoned and who is going to take more damage
+from the poison (or suffer some other effect). Every time the poisoned
+character makes a saving throw against the poison, you make a Heal
+check. The poisoned character uses your check result or his or her
+saving throw, whichever is higher.
+
+*Treat Disease*: To treat a disease means to tend a
+single diseased character. Every time he or she makes a saving throw
+against disease effects, you make a Heal check. The diseased character
+uses your check result or his or her saving throw, whichever is higher.
+
+**Action**: Providing first aid, treating a wound, or
+treating poison is a standard action. Treating a disease or tending a
+creature wounded by a spike growth or spike stones spell takes 10
+minutes of work. Providing long-term care requires 8 hours of light
+activity.
+
+**Try Again**: Varies. Generally speaking, you can’t
+try a
+Heal check again without proof of the original check’s failure.
+You can
+always retry a check to provide first aid, assuming the target of the
+previous attempt is still alive.
+
+**Special**: A character with the [Self-Sufficient](featsAll.html#self-sufficient)
+feat gets a +2 bonus on Heal checks.
+
+A healer’s kit gives you a +2 circumstance bonus on Heal
+checks.
+
+## Lore
+
+The scent of dried herbs and clean linen clings to the one who practices this gentle art. To hold a fading life in your hands, to staunch the flow of affliction or slow the creeping poison's sting, requires more than mere knowledge; it demands deep empathy. You mend ragged tissue and soothe persistent aches until the raw edges of sickness begin to close, coaxing strength back into failing forms through tireless dedication.

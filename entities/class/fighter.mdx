@@ -1,0 +1,26 @@
+---
+id: srd.class.fighter
+entity_type: class
+properties:
+  name: "Fighter"
+  source: PHB
+  hd: 10
+  bab: full
+  saves: { fort: good, ref: poor, will: poor }
+  skill_points_per_level: 2
+  proficiencies:
+    weapons: [simple, martial]
+    armor:   [light, medium, heavy]
+    shields: true
+    tower_shields: true
+  class_skills: [Climb, Craft, Handle Animal, Intimidate, Jump, Ride, Swim]
+  progression:
+    - { level: 1, operations: [{ op: Grant, target: char, path: character.features, value: srd.feature.fighter-bonus-feat, source: fighter-l1 }] }
+    - { level: 2, operations: [{ op: Grant, target: char, path: character.features, value: srd.feature.fighter-bonus-feat, source: fighter-l2 }] }
+    - { level: 3, operations: [] }
+tags: [type:class, source:phb, role:martial]
+---
+
+# Fighter
+
+Masters of weapons and armor, fighters dedicate their lives to the pursuit of martial excellence.

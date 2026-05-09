@@ -1,0 +1,22 @@
+---
+id: srd.feature.paladin-deity-link
+entity_type: feature
+properties:
+  name: "Deity"
+  category: granted
+  choice:
+    pick: 1
+    from:
+      entity_type: deity
+      candidate_filter:
+        - { target: $candidate.alignment, value: { aligned_with: $character.alignment } }
+    on_select:
+      - { op: Set, target: char, path: character.deity, value: $selected, source: paladin-deity-link }
+    timing: at_class_select
+    wizard_component: deity-picker
+tags: [type:feature, category:choice, source:phb]
+---
+
+# Deity
+
+A paladin worships a Lawful Good deity (or in some campaigns, a deity whose alignment is one step from her own).

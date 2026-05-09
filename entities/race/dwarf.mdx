@@ -1,0 +1,32 @@
+---
+id: srd.race.dwarf
+entity_type: race
+properties:
+  name: "Dwarf"
+  category: Humanoid
+  type: humanoid
+  subtype: dwarf
+  size: medium
+  base_speed: 20
+  ability_modifiers:
+    - { op: Add, target: char, path: character.abilities.con.score, value: 2,  stack_rule: Racial, source: dwarf }
+    - { op: Add, target: char, path: character.abilities.cha.score, value: -2, stack_rule: Racial, source: dwarf }
+  on_select:
+    - { op: Grant, target: char, path: character.features, value: srd.feature.darkvision,                source: dwarf }
+    - { op: Grant, target: char, path: character.features, value: srd.feature.stonecunning,              source: dwarf }
+    - { op: Grant, target: char, path: character.features, value: srd.feature.dwarven-stability,         source: dwarf }
+    - { op: Grant, target: char, path: character.features, value: srd.feature.dwarven-bonus-languages,   source: dwarf }
+    - { op: Grant, target: char, path: character.features, value: srd.feature.dwarven-weapon-familiarity, source: dwarf }
+    - { op: Grant, target: char, path: character.features, value: srd.feature.dwarven-saves-vs-poison,   source: dwarf }
+  physical:
+    age: [40, 124, 188, 250]
+  physical_options:
+    eyes: ['brown', 'gray', 'black', 'dark blue']
+    hair: ['black', 'brown', 'red', 'gray']
+    skin: ['ruddy', 'tan', 'pale', 'weathered']
+tags: [type:race, source:phb, size:medium]
+---
+
+## Lore
+
+The mountain folk possess a quiet resilience, their very bones hardened by ages spent deep beneath the world's crust. They navigate gloom as easily as sunlight, discerning contours where others see only oppressive night. A true dwarven eye does not merely look upon a wall; it reads the very seams of the earth, revealing hidden mechanisms and structural faults with uncanny naturalness. Their dedication to craft and stone is legendary among surface dwellers, a deep kinship born of their subterranean vigil.

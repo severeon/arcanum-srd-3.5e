@@ -1,0 +1,15 @@
+---
+id: srd.feature.dwarven-saves-vs-poison
+entity_type: feature
+properties:
+  name: "Hardy"
+  category: passive
+  passive_modifiers:
+    - { op: Add, target: char, path: character.saves.vs.poison, value: 2, stack_rule: Racial, source: dwarven-saves-vs-poison }
+    - { op: Add, target: char, path: character.saves.vs.spells, value: 2, stack_rule: Racial, source: dwarven-saves-vs-poison }
+tags: [type:feature, category:saves]
+---
+
+# Hardy
+
++2 racial bonus on saving throws against poison. +2 racial bonus on saving throws against spells and spell-like abilities.

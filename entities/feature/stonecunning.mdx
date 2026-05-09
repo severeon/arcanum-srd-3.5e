@@ -1,0 +1,16 @@
+---
+id: srd.feature.stonecunning
+entity_type: feature
+properties:
+  name: "Stonecunning"
+  category: conditional
+  conditional_modifiers:
+    - predicate: { kind: tag, value: stonework }
+      operations:
+        - { op: Add, target: char, path: character.skills.search.check, value: 2, stack_rule: Racial, source: stonecunning }
+tags: [type:feature, category:perception]
+---
+
+# Stonecunning
+
++2 racial bonus on Search checks made to detect unusual stonework. Automatic Search check at +2 within 10 feet, even when not actively searching. Can use Search to find stonework traps as a rogue can.

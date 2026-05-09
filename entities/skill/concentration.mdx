@@ -1,0 +1,154 @@
+---
+id: srd.skill.concentration
+entity_type: skill
+properties:
+  ability: con
+  name: Concentration
+  key_ability: con
+  trained_only: false
+  armor_check_penalty: false
+  description: You must make a Concentration check whenever you might potentially be distracted while engaged in some action that requires your full attention.
+  check: "You must make a Concentration check whenever you might\npotentially be distracted (by taking damage, by harsh weather, and so\non) while engaged in some action that requires your full attention. Such\nactions include casting a spell, concentrating on an active spell,\ndirecting a spell, using a spell-like ability, or using a skill that\nwould provoke an attack of opportunity. In general, if an action\nwouldn't normally provoke an attack of opportunity, you need not make a\nConcentration check to avoid being distracted.\n\nIf the Concentration check succeeds, you may continue with the action as\nnormal. If the check fails, the action automatically fails and is\nwasted. If you were in the process of casting a spell, the spell is\nlost. If you were concentrating on an active spell, the spell ends as if\nyou had ceased concentrating on it. If you were directing a spell, the\ndirection fails but the spell remains active. If you were using a\nspell-like ability, that use of the ability\
+    \ is lost. A skill use also\nfails, and in some cases a failed skill check may have other\nramifications as well.\n\nThe table below summarizes various types of distractions that cause you\nto make a Concentration check. If the distraction occurs while you are\ntrying to cast a spell, you must add the level of the spell you are\ntrying to cast to the appropriate Concentration DC. If more than one\ntype of distraction is present, make a check for each one; any failed\nConcentration check indicates that the task is not completed.\n\n  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------\n\
+    \  Concentration DC^1^\n  10 + damage dealt\n  10 + half of continuous\n  Distracting spell's save DC\n  10\n  15\n  20\n  15\n  20\n  5\n  10\n  Distracting spell's save DC\n  1 If you are trying to cast, concentrate on, or direct a spell when the distraction occurs, add the level of the spell to the indicated DC.\n  2 Such as during the casting of a spell with a casting time of 1 round or more, or the execution of an activity that takes more than a single full-round action (such as Disable Device). Also, damage stemming from an attack of opportunity or readied attack made in response to the spell being cast (for spells with a casting time of 1 action) or the action being taken (for activities requiring no more than a full-round action).\n  3 Such as from *acid arrow*.\n  4 If the spell allows no save, use the save DC it would have if it did allow a save.\n  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\
+    \ ----------------------------------------------------------------------------------------------------------------------------------------"
+  action: 'None. Making a Concentration check doesn''t take an action;
+
+    it is either a free action (when attempted reactively) or part of
+
+    another action (when attempted actively).'
+  try_again: 'Yes, though a success doesn''t cancel the effect of a
+
+    previous failure, such as the loss of a spell you were casting or the
+
+    disruption of a spell you were concentrating on.'
+  special: 'You can use Concentration to cast a spell, use a spell-like
+
+    ability, or use a skill defensively, so as to avoid attacks of
+
+    opportunity altogether. This doesn''t apply to other actions that might
+
+    provoke attacks of opportunity.
+
+
+    The DC of the check is 15 (plus the spell''s level, if casting a spell or
+
+    using a spell-like ability defensively). If the Concentration check
+
+    succeeds, you may attempt the action normally without provoking any
+
+    attacks of opportunity. A successful Concentration check still doesn''t
+
+    allow you to take 10 on another check if you are in a stressful
+
+    situation; you must make the check normally. If the Concentration check
+
+    fails, the related action also automatically fails (with any appropriate
+
+    ramifications), and the action is wasted, just as if your concentration
+
+    had been disrupted by a distraction.
+
+
+    A character with the Combat Casting feat gets a +4 bonus on
+
+    Concentration checks made to cast a spell or use a spell-like ability
+
+    while on the defensive or while grappling or pinned.'
+  synergies: []
+  meta: Con)
+  enrichment:
+    tagline: The will to focus against the harsh blows of a precarious world
+    enriched_at: '2026-04-21T17:52:40Z'
+    enriched_from_hash: sha256:fd4aa4fe3f4eb35624b13546f0406c2e635dd80363e6eb703d283600313d2760
+tags:
+- source:phb
+- category:skill
+- ability:con
+- source:srd-3.5e
+- type:skill
+---
+
+## Concentration [(Con)]
+
+**Key Ability:** Con | **Trained Only:** No
+
+### Check
+You must make a Concentration check whenever you might
+potentially be distracted (by taking damage, by harsh weather, and so
+on) while engaged in some action that requires your full attention. Such
+actions include casting a spell, concentrating on an active spell,
+directing a spell, using a spell-like ability, or using a skill that
+would provoke an attack of opportunity. In general, if an action
+wouldn't normally provoke an attack of opportunity, you need not make a
+Concentration check to avoid being distracted.
+
+If the Concentration check succeeds, you may continue with the action as
+normal. If the check fails, the action automatically fails and is
+wasted. If you were in the process of casting a spell, the spell is
+lost. If you were concentrating on an active spell, the spell ends as if
+you had ceased concentrating on it. If you were directing a spell, the
+direction fails but the spell remains active. If you were using a
+spell-like ability, that use of the ability is lost. A skill use also
+fails, and in some cases a failed skill check may have other
+ramifications as well.
+
+The table below summarizes various types of distractions that cause you
+to make a Concentration check. If the distraction occurs while you are
+trying to cast a spell, you must add the level of the spell you are
+trying to cast to the appropriate Concentration DC. If more than one
+type of distraction is present, make a check for each one; any failed
+Concentration check indicates that the task is not completed.
+
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------
+  Concentration DC^1^
+  10 + damage dealt
+  10 + half of continuous
+  Distracting spell's save DC
+  10
+  15
+  20
+  15
+  20
+  5
+  10
+  Distracting spell's save DC
+  1 If you are trying to cast, concentrate on, or direct a spell when the distraction occurs, add the level of the spell to the indicated DC.
+  2 Such as during the casting of a spell with a casting time of 1 round or more, or the execution of an activity that takes more than a single full-round action (such as Disable Device). Also, damage stemming from an attack of opportunity or readied attack made in response to the spell being cast (for spells with a casting time of 1 action) or the action being taken (for activities requiring no more than a full-round action).
+  3 Such as from *acid arrow*.
+  4 If the spell allows no save, use the save DC it would have if it did allow a save.
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------
+
+### Action
+None. Making a Concentration check doesn't take an action;
+it is either a free action (when attempted reactively) or part of
+another action (when attempted actively).
+
+### Try Again
+Yes, though a success doesn't cancel the effect of a
+previous failure, such as the loss of a spell you were casting or the
+disruption of a spell you were concentrating on.
+
+### Special
+You can use Concentration to cast a spell, use a spell-like
+ability, or use a skill defensively, so as to avoid attacks of
+opportunity altogether. This doesn't apply to other actions that might
+provoke attacks of opportunity.
+
+The DC of the check is 15 (plus the spell's level, if casting a spell or
+using a spell-like ability defensively). If the Concentration check
+succeeds, you may attempt the action normally without provoking any
+attacks of opportunity. A successful Concentration check still doesn't
+allow you to take 10 on another check if you are in a stressful
+situation; you must make the check normally. If the Concentration check
+fails, the related action also automatically fails (with any appropriate
+ramifications), and the action is wasted, just as if your concentration
+had been disrupted by a distraction.
+
+A character with the Combat Casting feat gets a +4 bonus on
+Concentration checks made to cast a spell or use a spell-like ability
+while on the defensive or while grappling or pinned.
+
+## Lore
+
+When the clamor of battle threatens to shatter your focus, or when a harsh blizzard obscures your sight, the true measure of a scholar or mystic lies in their steady resolve. Such trials test not mere strength, but the iron grip of the mind against chaos. To hold a powerful weave in place amid sudden injury or swirling gusts is to pour the very essence of one's will into a fragile spell, daring distraction itself to break the communion.

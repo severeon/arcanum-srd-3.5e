@@ -1,0 +1,17 @@
+---
+id: srd.feature.aura-of-courage
+entity_type: feature
+properties:
+  name: "Aura of Courage"
+  category: aura
+  aura:
+    radius_ft: 10
+    targets: [self, allies]
+    operations:
+      - { op: Add, target: char, path: character.saves.vs.fear, value: 4, stack_rule: Morale, source: aura-of-courage }
+tags: [type:feature, category:aura, source:phb]
+---
+
+# Aura of Courage (Su)
+
+Beginning at 3rd level, a paladin is immune to fear (magical or otherwise). Each ally within 10 feet gains a +4 morale bonus on saving throws against fear effects.

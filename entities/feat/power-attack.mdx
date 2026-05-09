@@ -1,0 +1,91 @@
+---
+id: srd.feat.power-attack
+entity_type: feat
+properties:
+  bonusFeatFor:
+  - Fighter
+  - Psychic Warrior
+  - Warblade
+  - Knight
+  unlocks:
+  - Cleave
+  - Great Cleave
+  - Improved Bull Rush
+  - Improved Overrun
+  - Improved Sunder
+  - Greater Cleave
+  prerequisite: Str 13
+  benefit: 'On your action, before making attack rolls for
+
+    a round, you may choose to subtract a number from all melee attack
+
+    rolls and add the same number to all melee damage rolls. This number
+
+    may not exceed your base attack bonus. The penalty on attacks and bonus
+
+    on damage apply until your next turn'
+  special: 'If you attack with a two-handed weapon, or
+
+    with a one-handed weapon wielded in two hands, instead add twice the
+
+    number subtracted from your attack rolls. You can’t add the bonus
+
+    from
+
+    Power Attack to the damage dealt with a light weapon (except with
+
+    unarmed strikes or natural weapon attacks), even though the penalty on
+
+    attack rolls still applies. (Normally, you treat a double weapon as a
+
+    one-handed weapon and a light weapon. If you choose to use a double
+
+    weapon like a two-handed weapon, attacking with only one end of it in a
+
+    round, you treat it as a two-handed weapon.)'
+  feat_type: general
+  name: Power Attack
+  constraints:
+    - { target: character.abilities.str.score, value: { min: 13 } }
+  enrichment:
+    tagline: Trade your blade's edge for its weight, and let two-handed steel speak louder.
+    enriched_at: '2026-04-21T11:16:32Z'
+    enriched_from_hash: sha256:b74a0c0a275d791509b4f5b3af587e00245ad695511b89a7fb55c5d1746a05c0
+tags:
+- source:srd-3.5e
+- type:feat
+- source:phb
+- psionic
+- fighter
+- combat-feat
+- general-feat
+- fighter-bonus
+---
+
+##### POWER ATTACK [GENERAL]
+
+**Prerequisite**: Str 13.
+
+**Benefit**: On your action, before making attack rolls for
+a round, you may choose to subtract a number from all melee attack
+rolls and add the same number to all melee damage rolls. This number
+may not exceed your base attack bonus. The penalty on attacks and bonus
+on damage apply until your next turn.
+
+**Special**: If you attack with a two-handed weapon, or
+with a one-handed weapon wielded in two hands, instead add twice the
+number subtracted from your attack rolls. You can’t add the bonus
+from
+Power Attack to the damage dealt with a light weapon (except with
+unarmed strikes or natural weapon attacks), even though the penalty on
+attack rolls still applies. (Normally, you treat a double weapon as a
+one-handed weapon and a light weapon. If you choose to use a double
+weapon like a two-handed weapon, attacking with only one end of it in a
+round, you treat it as a two-handed weapon.)
+
+A fighter may select Power Attack as one of his fighter bonus
+feats.
+
+## Lore
+
+Among the disciplines of war, Power Attack stands apart as the mark of those who trust in iron and intent over silvered precision. A warrior who masters this art learns to surrender the dancing grace of a quick blade in favor of strikes that land like siege stones, each blow carrying the weight of an unspoken threat. Veterans speak of meeting such fighters in the field and knowing that a single stride, a single swing, may decide the whole affair. The technique is crude yet honest—one cannot feint with raw force, and there is a grim honesty in a blow that asks only that the wielder stand firm and swing true.

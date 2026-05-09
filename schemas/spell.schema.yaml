@@ -1,0 +1,215 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+# NOTE: This schema uses a `types:` key (not standard JSON Schema `$defs`) to match the
+# pack convention established by mechanic.schema.yaml and rule.schema.yaml. The Rust
+# `jsonschema 0.29` crate resolves `$ref: "#/types/X"` via JSON Pointer, so this works
+# at runtime. Do NOT rename `types:` to `$defs:` — it would break downstream consumers
+# that depend on the convention.
+
+title: Spell Entity Schema
+description: >
+  Schema for spell entities (entity_type: spell). Spells carry SRD-extracted
+  prose fields (school, level text, components, casting time, range,
+  target/area/effect/targets, duration, saving throw, spell resistance) plus
+  a structured spell_levels array for engine lookups and an enrichment block.
+  Some legacy fields (classes: [string]) and alternate field names (targets plural)
+  are also allowed. PERMISSIVE — enrichment and all prose fields are opaque strings.
+
+type: object
+required: [id, entity_type, properties]
+properties:
+  id:
+    type: string
+    description: Unique identifier for the spell (e.g. srd.spell.fireball)
+  entity_type:
+    type: string
+    const: "spell"
+  tags:
+    type: array
+    items:
+      type: string
+    description: Arbitrary tags (e.g. type:spell, source:phb, school:evocation)
+  extends:
+    type: array
+    items:
+      type: string
+    description: IDs of entities this spell extends
+  properties:
+    type: object
+    properties:
+      name:
+        type: string
+        description: Display name of the spell
+      school:
+        type: string
+        description: >
+          Spell school and subschool (e.g. "Evocation [Fire]",
+          "Enchantment (Compulsion) [Mind-Affecting]"). Permissive string.
+      level:
+        description: >
+          Spell level descriptor. Common form is a prose string (e.g. "Clr 2,
+          Good 2, Luck 2", "Sor/Wiz 3") but some files use a bare integer.
+          Both are accepted.
+        oneOf:
+          - type: string
+          - type: integer
+      components:
+        type: string
+        description: Component abbreviations (e.g. "V, S, M", "V, S, DF")
+      casting_time:
+        type: string
+        description: How long the spell takes to cast (e.g. "1 standard action")
+      range:
+        type: string
+        description: Spell range expression (e.g. "Touch", "Long (400 ft. + 40 ft./level)")
+      # Targeting fields — spells use target, area, effect, or targets (plural)
+      target:
+        type: string
+        description: Target description (singular)
+      targets:
+        type: string
+        description: Target description (plural form used by some spells)
+      area:
+        type: string
+        description: Area of effect description
+      effect:
+        type: string
+        description: Effect description (for creation/summoning spells)
+      duration:
+        type: string
+        description: How long the spell lasts
+      saving_throw:
+        type: string
+        description: Saving throw type and result (e.g. "Reflex half", "None")
+      spell_resistance:
+        type: string
+        description: Whether spell resistance applies (e.g. "Yes", "No", "Yes (harmless)")
+      spell_levels:
+        type: array
+        description: Structured class/level pairs for engine lookups
+        items:
+          type: object
+          required: [class, level]
+          properties:
+            class:
+              type: string
+              description: Class abbreviation (e.g. Clr, Sor, Wiz, Brd)
+            level:
+              type: integer
+              description: Spell level for that class
+          additionalProperties: true
+      # Legacy codegen field
+      classes:
+        type: array
+        description: Legacy list of class names that have access to this spell
+        items:
+          type: string
+      enrichment:
+        type: object
+        description: >
+          Enrichment metadata block added by the SRD enrichment pipeline.
+          Permissive — treated as opaque.
+        additionalProperties: true
+      status:
+        type: object
+        description: Pipeline status flags
+        additionalProperties: true
+    additionalProperties: true
+
+types:
+  operation:
+    type: object
+    required: [op, path]
+    properties:
+      op:
+        type: string
+        enum: [Set, Add, Sub, Multiply, Grant, Revoke, Push, Pop, Clear]
+      target:
+        type: string
+        default: char
+      path:
+        type: string
+      value:
+        oneOf:
+          - type: number
+          - type: string
+          - type: boolean
+          - type: object
+      stack_rule:
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string
+      condition:
+        type: object
+
+  constraint:
+    type: object
+    required: [target, value]
+    properties:
+      target:
+        type: string
+      value:
+        type: object
+        minProperties: 1
+
+  choice:
+    type: object
+    required: [from, on_select, timing]
+    properties:
+      pick:
+        oneOf:
+          - type: integer
+            minimum: 1
+          - type: object
+            required: [formula]
+            properties:
+              formula:
+                type: string
+        default: 1
+      from:
+        type: object
+        required: [entity_type]
+        properties:
+          entity_type:
+            type: string
+          tag_filter:
+            type: object
+          candidate_filter:
+            oneOf:
+              - type: array
+                items:
+                  type: object
+              - type: string
+                enum: [prereqs_satisfied]
+      on_select:
+        type: array
+        items:
+          $ref: "#/types/operation"
+      timing:
+        type: string
+      wizard_component:
+        type: string
+      repeatable:
+        type: boolean
+        default: false
+
+  computed_view:
+    type: object
+    required: [path, formula]
+    properties:
+      path:
+        type: string
+      formula:
+        type: string
+      inputs:
+        type: array
+        items:
+          type: string
+      stack_rule:
+        oneOf:
+          - type: string
+          - type: "null"
+      source:
+        type: string

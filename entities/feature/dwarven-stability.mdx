@@ -1,0 +1,16 @@
+---
+id: srd.feature.dwarven-stability
+entity_type: feature
+properties:
+  name: "Stability"
+  category: conditional
+  conditional_modifiers:
+    - predicate: { kind: tag, value: bull-rush-or-trip-vs-dwarf }
+      operations:
+        - { op: Add, target: char, path: character.combat.cmd, value: 4, stack_rule: Racial, source: dwarven-stability }
+tags: [type:feature, category:defense]
+---
+
+# Stability
+
+Dwarves gain +4 on ability checks made to resist being bull-rushed or tripped while standing on the ground (but not while climbing, riding, or otherwise off solid ground).

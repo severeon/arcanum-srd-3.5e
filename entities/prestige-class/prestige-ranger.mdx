@@ -1,0 +1,193 @@
+---
+id: srd.prestige-class.prestige-ranger
+entity_type: prestige-class
+properties:
+  weapon_and_armor_proficiency: As thestandard ranger
+  animal_companion_ex: "At 1st level, a prestige ranger gains an animal companion. This is\n      identical to thestandard druid abilityof the same name"
+  favored_enemy_ex: As thestandard ranger abilityof the same name
+  wild_empathy_ex: As thestandard ranger abilityof the same name
+  bonus_feat: "At 2nd level, a prestige ranger gains either Manyshot or Improved\n      Two-Weapon Fighting as a bonus feat. She must have the Rapid Shot feat to\n      select Manyshot as a bonus feat, and she must have Two-Weapon Fighting to\n      select Improved Two-Weapon Fighting as a bonus feat. However, the ranger\n      need not have any of the other normal prerequisites for the bonus feat\n      selected"
+  woodland_stride_ex: As thestandard ranger abilityof the same name
+  camouflage_ex: As thestandard ranger abilityof the same name
+  hide_in_plain_sight_ex: As thestandard ranger abilityof the same name
+  level_progression:
+  - level: 1st
+    base_attackbonus: '+1'
+    fortsave: '+2'
+    refsave: '+2'
+    willsave: '+0'
+    special: 1st favored enemy,animal companion,wild empathy
+    spells_per_day: —
+  - level: 2nd
+    base_attackbonus: '+2'
+    fortsave: '+3'
+    refsave: '+3'
+    willsave: '+0'
+    special: Bonus feat,woodland stride
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 3rd
+    base_attackbonus: '+3'
+    fortsave: '+3'
+    refsave: '+3'
+    willsave: '+1'
+    special: Swift tracker
+    spells_per_day: —
+  - level: 4th
+    base_attackbonus: '+4'
+    fortsave: '+4'
+    refsave: '+4'
+    willsave: '+1'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 5th
+    base_attackbonus: '+5'
+    fortsave: '+4'
+    refsave: '+4'
+    willsave: '+1'
+    special: 2nd favored enemy
+    spells_per_day: —
+  - level: 6th
+    base_attackbonus: '+6'
+    fortsave: '+5'
+    refsave: '+5'
+    willsave: '+2'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 7th
+    base_attackbonus: '+7'
+    fortsave: '+5'
+    refsave: '+5'
+    willsave: '+2'
+    special: Bonus feat
+    spells_per_day: —
+  - level: 8th
+    base_attackbonus: '+8'
+    fortsave: '+6'
+    refsave: '+6'
+    willsave: '+2'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 9th
+    base_attackbonus: '+9'
+    fortsave: '+6'
+    refsave: '+6'
+    willsave: '+3'
+    special: Camouflage
+    spells_per_day: —
+  - level: 10th
+    base_attackbonus: '+10'
+    fortsave: '+7'
+    refsave: '+7'
+    willsave: '+3'
+    special: 3rd favored enemy
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 11th
+    base_attackbonus: '+11'
+    fortsave: '+7'
+    refsave: '+7'
+    willsave: '+3'
+    special: —
+    spells_per_day: —
+  - level: 12th
+    base_attackbonus: '+12'
+    fortsave: '+8'
+    refsave: '+8'
+    willsave: '+4'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 13th
+    base_attackbonus: '+13'
+    fortsave: '+8'
+    refsave: '+8'
+    willsave: '+4'
+    special: Hide in plain sight
+    spells_per_day: —
+  - level: 14th
+    base_attackbonus: '+14'
+    fortsave: '+9'
+    refsave: '+9'
+    willsave: '+4'
+    special: —
+    spells_per_day: +1 level of existing divine spellcasting class
+  - level: 15th
+    base_attackbonus: '+15'
+    fortsave: '+9'
+    refsave: '+9'
+    willsave: '+5'
+    special: 4th favored enemy
+    spells_per_day: —
+  name: Prestige Ranger
+  enrichment:
+    tagline: A solitary warden blending into the wild, guided by ancient pacts of nature
+    enriched_at: '2026-04-21T19:14:06Z'
+    enriched_from_hash: sha256:f05114b76fb80d60ffbf583cc574d307da53c10b85061fe081e7ecd9f742bb7a
+tags:
+- source:srd-3.5e
+- type:prestige-class
+---
+
+##### PRESTIGE RANGER
+
+Most prestige rangers are former [druids](druid.html), though some multiclass in
+[barbarian](barbarian.html), [fighter](fighter.html), or [rogue](rogue.html). Some replace druid levels with [cleric](cleric.html)
+levels, selecting the [Animal domain](clericDomains.html#animal). If your campaign uses the [wilderness
+rogue](unearthedCoreClass.html#wilderness-rogue), that class also provides a good starting point for a would-be prestige ranger.
+
+NPC prestige rangers are typically loners, trusting few but themselves
+while on the hunt. Some form loose affiliations of like-minded
+individuals, occasionally relying on each other for assistance in dire
+times.
+
+Compared to the [standard ranger](ranger.html), the prestige ranger gives up immediate
+access to some of her iconic abilities (such as [favored enemy](ranger.html#ranger-favored-enemy)) by having
+to qualify for the class, but has a much wider selection of spells.
+
+**Hit Die:** d8.
+
+###### Requirements
+
+###### Class Skills
+
+#### Class Features
+
+**Weapon and Armor Proficiency:** As the [standard ranger](ranger.html).
+
+**Animal Companion (Ex):**At 1st level, a prestige ranger gains an animal companion. This is
+identical to the [standard druid ability](druid.html#druid-animal-companion) of the same name.
+
+If a prestige ranger already has an animal companion from another class,
+the character's prestige ranger levels stack with those class levels for
+purposes of determining the companion's abilities.
+
+**Favored Enemy (Ex):** As the [standard ranger ability](ranger.html#ranger-favored-enemy) of the same name.
+
+**Wild Empathy (Ex):** As the [standard ranger ability](ranger.html#ranger-wild-empathy) of the same name.
+
+If a prestige ranger already has the wild empathy ability from another
+class, the character's prestige ranger levels stack with those class
+levels when making animal empathy checks.
+
+**Bonus Feat:** At 2nd level, a prestige ranger gains either Manyshot or Improved
+Two-Weapon Fighting as a bonus feat. She must have the Rapid Shot feat to
+select Manyshot as a bonus feat, and she must have Two-Weapon Fighting to
+select Improved Two-Weapon Fighting as a bonus feat. However, the ranger
+need not have any of the other normal prerequisites for the bonus feat
+selected.
+
+At 7th level, a prestige ranger gains either Improved Precise Shot or
+Greater Two-Weapon Fighting as a bonus feat. She must have the Manyshot
+and Rapid Shot feats to select Improved Precise Shot as a bonus feat, and
+she must have Two-Weapon Fighting and Improved Two-Weapon Fighting to
+select Greater Two-Weapon Fighting as a bonus feat. However, the ranger
+need not have any of the other normal prerequisites for the bonus feat
+selected.
+
+**Woodland Stride (Ex):** As the [standard ranger ability](ranger.html#ranger-woodland-stride) of the same name.
+
+**Camouflage (Ex):** As the [standard ranger ability](ranger.html#ranger-camouflage) of the same name.
+
+**Hide in Plain Sight (Ex):** As the [standard ranger ability](ranger.html#ranger-hide-in-plain-sight) of the same name.
+
+## Lore
+
+This warden moves with a stillness that speaks not of mere skill, but of ancient covenant—a pact woven between the spirit and the untamed heart of wilds. Such practitioners have walked the edges of civilization, their knowledge drawn from forgotten groves and deep communion with beasts. They often travel alone, letting the rustle of leaves be their only confidant, yet they know that even a solitary wolf can require the call of its brethren when true peril rises.

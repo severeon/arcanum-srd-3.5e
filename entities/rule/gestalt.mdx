@@ -1,0 +1,27 @@
+---
+id: srd.rule.gestalt
+entity_type: rule
+properties:
+  name: "Gestalt Characters"
+  source: "Unearthed Arcana"
+  category: "character-creation"
+  resolution_policy:
+    target: class_combination
+    slot_count: 2
+    levels_per_slot: { op: locked_equal }
+    per_attribute:
+      hd:                  { op: max_across_slots }
+      bab:                 { op: max_per_level_across_slots }
+      saves.fort:          { op: max_per_level_across_slots }
+      saves.ref:           { op: max_per_level_across_slots }
+      saves.will:          { op: max_per_level_across_slots }
+      skill_points_per_level: { op: max_across_slots }
+      class_skills:        { op: union_across_slots }
+      proficiencies:       { op: union_per_category_across_slots }
+      progression_ops:     { op: concat_across_slots, dedupe_grants_by: target_id }
+tags: [type:rule, category:character-creation, source:unearthed-arcana]
+---
+
+# Gestalt Characters
+
+Gestalt characters take two classes per level and combine their best features: highest HD, highest BAB and saves at each level, union of class skills, all class features from both classes. Both class slots advance in lockstep.
